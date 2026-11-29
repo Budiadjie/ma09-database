@@ -62,6 +62,13 @@
     button, input, select { font-family: inherit; }
     body.app-mode { padding-bottom: 96px; }
 
+    #home-screen,
+    #public-standalone-screen,
+    #app-screen {
+      position: relative;
+      z-index: 1;
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -70,10 +77,10 @@
       to { transform: rotate(360deg); }
     }
 
-    /* LOADING OVERLAY */
+    /* LOADING OVERLAY + TOMBOL BATAL ANTI-MACET */
     #loading-overlay {
       display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(248, 250, 252, 0.95); backdrop-filter: blur(6px);
+      background: rgba(248, 250, 252, 0.96);
       flex-direction: column; align-items: center; justify-content: center; text-align: center;
       padding: 1.5rem;
     }
@@ -87,10 +94,26 @@
       border: 3px solid #cbd5e1; border-top-color: var(--primary);
       animation: spin 0.8s linear infinite;
     }
+    .btn-cancel-load {
+      display: none;
+      margin-top: 16px;
+      padding: 0.52rem 1.25rem;
+      border-radius: 99px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-cancel-load:hover { border-color: #ef4444; color: #dc2626; }
 
     /* BANNER DETEKSI BROWSER WHATSAPP */
     #wa-browser-notice {
       display: none;
+      position: relative;
+      z-index: 2;
       background: #fef3c7;
       color: #92400e;
       border-bottom: 1px solid #fde68a;
@@ -102,7 +125,23 @@
     }
     #wa-browser-notice i { color: #d97706; margin-right: 4px; }
 
-    /* KONTROL UKURAN TEKS (A- / A+) */
+    /* KONTROL SUARA & UKURAN TEKS (A- / A+) */
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 32px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .sound-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .sound-btn.is-muted { opacity: 0.65; background: rgba(15, 23, 42, 0.24); }
+
     .font-ctrl {
       display: inline-flex;
       align-items: center;
@@ -149,6 +188,8 @@
       margin: 0 auto 0.75rem;
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
     }
     .hero-logo {
       width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
@@ -282,7 +323,6 @@
       background: #f0fdf4;
       border: 1.5px solid #86efac;
       cursor: pointer;
-      transition: background 0.15s;
     }
     .recent-nis-item:hover { background: #dcfce7; }
     .recent-nis-left {
@@ -318,9 +358,9 @@
     .pub-tile {
       background: white; border: 1.5px solid var(--border); border-radius: 18px;
       padding: 1.05rem; text-align: left; cursor: pointer; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 8px; transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .pub-tile:hover { transform: translateY(-2px); border-color: #99f6e4; }
+    .pub-tile:hover { border-color: #99f6e4; }
     .pub-tile-ico {
       width: 42px; height: 42px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white;
@@ -451,30 +491,33 @@
       flex: 1; padding: 0.82rem 1rem; border: none; border-radius: 12px;
       background: transparent; color: var(--muted); font-weight: 800; font-size: 0.92rem;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: all 0.2s;
     }
     .dnav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(6,95,70,0.22); }
 
-    /* NAVIGASI BAWAH HP (MURNI 4 PILIHAN BESAR & LEGA) */
+    /* NAVIGASI BAWAH HP (UKURAN TETAP PX AGAR AMAN SAAT MODE A+ EKSTRA) */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
       width: 100%; max-width: 100vw;
-      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.98);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
       box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
     }
     .bnav-btn {
       border: none; background: transparent; color: #64748b;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; padding: 8px 4px; border-radius: 13px; cursor: pointer;
-      font-size: 0.78rem; font-weight: 700; transition: all 0.15s;
+      gap: 4px; padding: 7px 2px; border-radius: 13px; cursor: pointer;
+      font-size: 11.5px; font-weight: 700; min-width: 0;
     }
-    .bnav-btn i { font-size: 1.25rem; }
+    .bnav-btn i { font-size: 20px; }
+    .bnav-btn span {
+      display: block; max-width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .bnav-btn.active { color: var(--primary); background: #ecfdf5; font-weight: 800; }
 
-    /* KOTAK MOTIVASI HALUS (v4.0) */
+    /* KOTAK MOTIVASI HALUS */
     .motivasi-card {
       display: none;
       background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
@@ -518,7 +561,7 @@
     .btn-help-beda:hover { background: #d1fae5; }
 
     /* TAB PANES & KARTU ANTI-OVERFLOW */
-    .app-pane { display: none; width: 100%; min-width: 0; animation: fadeUp 0.25s ease; }
+    .app-pane { display: none; width: 100%; min-width: 0; }
     .app-pane.active { display: block; }
 
     .bento-grid-haf {
@@ -589,7 +632,7 @@
     .hf-mini-val { font-size: 0.96rem; font-weight: 800; margin-top: 2px; line-height: 1.25; }
     .hf-mini-sub { font-size: 0.73rem; opacity: 0.9; font-weight: 600; margin-top: 3px; }
 
-    /* STRIP KONSISTENSI v4.0 */
+    /* STRIP KONSISTENSI */
     .konsistensi-strip {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -747,7 +790,7 @@
     }
     .chart-empty.khatam { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
 
-    /* MOBILE CARD VIEW + TOGGLE KARTU / TABEL (v4.0) */
+    /* MOBILE CARD VIEW + TOGGLE KARTU / TABEL */
     .sec-head-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap; margin-bottom: 0.85rem;
@@ -839,6 +882,17 @@
       font-size: 0.88rem; font-weight: 800; color: #b45309; text-transform: uppercase;
       letter-spacing: 0.5px; margin: 0.3rem 0 0.65rem; padding-bottom: 0.4rem;
       border-bottom: 2px dashed #fcd34d; display: flex; align-items: center; gap: 7px;
+    }
+    .privacy-note {
+      margin-top: 12px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .status-pill { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 0.86rem; font-weight: 800; }
@@ -936,6 +990,145 @@
 
     .footer-brand { text-align: center; font-size: 0.8rem; color: #64748b; font-weight: 600; margin-top: 1.5rem; }
 
+    /* ============================================================
+       ANIMASI INTERAKTIF, GELEMBUNG RINGAN & POPUP BURAM (v4.2)
+       ============================================================ */
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(13, 148, 136, 0.18);
+      animation: floatBubbleUp linear infinite;
+    }
+    .bg-bubble.gold {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(245, 158, 11, 0.15));
+      border-color: rgba(217, 119, 6, 0.18);
+    }
+    @keyframes floatBubbleUp {
+      0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+      15% { opacity: 0.68; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-112vh) translateX(var(--drift, 24px)) scale(1.1); opacity: 0; }
+    }
+
+    .tap-ripple {
+      position: fixed;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      border: 2px solid rgba(16, 185, 129, 0.52);
+      background: rgba(16, 185, 129, 0.12);
+      pointer-events: none;
+      z-index: 9998;
+      animation: tapRipplePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tapRipplePop {
+      0% { transform: scale(0.4); opacity: 0.88; }
+      100% { transform: scale(3.1); opacity: 0; }
+    }
+
+    .tap-bubble {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(16, 185, 129, 0.42));
+      border: 1px solid rgba(6, 95, 70, 0.25);
+      animation: tapBubbleBurst 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes tapBubbleBurst {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 0.92; }
+      70% { opacity: 0.78; }
+      100% { transform: translate(var(--bx, 0px), var(--by, -36px)) scale(1.12); opacity: 0; }
+    }
+
+    .pub-tile, .btn-primary-full, .recent-nis-item, .install-card, .help-wa-btn,
+    .btn-back-pill, .btn-ico-top, .btn-logout-top, .bnav-btn, .dnav-btn,
+    .sub-pill-btn, .btn-view-toggle, .btn-help-beda, .btn-expand-cards,
+    .btn-wa-pembina-app, .font-btn, .sound-btn, .mini-avatar, .foto-frame {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .pub-tile:hover, .recent-nis-item:hover, .install-card:hover {
+      transform: translateY(-3px) scale(1.015);
+    }
+    .pub-tile:active, .install-card:active, .recent-nis-item:active {
+      transform: scale(0.94) !important;
+    }
+    .btn-primary-full:active, .help-wa-btn:active, .btn-back-pill:active,
+    .btn-ico-top:active, .btn-logout-top:active, .sub-pill-btn:active,
+    .btn-view-toggle:active, .btn-help-beda:active, .btn-expand-cards:active,
+    .btn-wa-pembina-app:active, .font-btn:active, .sound-btn:active,
+    .mini-avatar:active, .foto-frame:active {
+      transform: scale(0.92) !important;
+    }
+    .bnav-btn:active, .dnav-btn:active {
+      transform: scale(0.9) !important;
+    }
+    .bnav-btn.active i {
+      animation: iconBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes iconBounce {
+      0% { transform: scale(0.72); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes screenPopIn {
+      0% { opacity: 0; transform: scale(0.97) translateY(10px); }
+      100% { opacity: 1; transform: none; }
+    }
+    #public-standalone-screen,
+    .app-pane.active {
+      animation: screenPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popModalIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes popModalOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.9) translateY(12px); }
+    }
+    .swal2-container {
+      transition: backdrop-filter 0.25s ease, background-color 0.25s ease !important;
+    }
+    .swal2-container.swal2-backdrop-show {
+      background: rgba(15, 23, 42, 0.42) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+    }
+    .swal2-container.swal2-backdrop-hide {
+      background: rgba(15, 23, 42, 0) !important;
+      backdrop-filter: blur(0px) !important;
+      -webkit-backdrop-filter: blur(0px) !important;
+    }
+    .swal2-popup {
+      border-radius: 24px !important;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25) !important;
+    }
+    .swal2-show {
+      animation: popModalIn 0.32s cubic-bezier(0.34, 1.45, 0.64, 1) both !important;
+    }
+    .swal2-hide {
+      animation: popModalOut 0.18s cubic-bezier(0.4, 0, 1, 1) both !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-bubbles, .tap-ripple, .tap-bubble { display: none !important; }
+    }
+
     @media (min-width: 768px) {
       body.app-mode { padding-bottom: 2.5rem; }
       .bottom-nav { display: none; }
@@ -966,11 +1159,14 @@
     <i class="fa-solid fa-circle-info"></i> Agar bisa dipasang jadi aplikasi di HP, ketuk titik tiga (<b>⋮</b>) di pojok kanan atas lalu pilih <b>Buka di Chrome</b>.
   </div>
 
-  <!-- LOADING OVERLAY -->
+  <!-- LOADING OVERLAY + TOMBOL BATAL -->
   <div id="loading-overlay">
     <div class="loader-ring"></div>
     <h3 id="loading-title" style="margin:0; font-size:1.08rem; color:#065f46; font-weight:800;">Memuat Data...</h3>
     <p style="margin:5px 0 0; font-size:0.88rem; color:#475569;">Mohon tunggu sebentar, Bapak/Ibu...</p>
+    <button type="button" id="btnCancelLoad" class="btn-cancel-load" onclick="batalkanMuat()">
+      <i class="fa-solid fa-xmark"></i> Batalkan
+    </button>
   </div>
 
   <!-- ============================================================
@@ -979,6 +1175,9 @@
   <div id="home-screen">
     <div class="hero-home">
       <div class="hero-top-tools">
+        <button type="button" class="sound-btn" onclick="toggleEfekSuara(event)" title="Matikan Efek Suara">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
         <div class="font-ctrl" title="Ubah Ukuran Teks">
           <button type="button" class="font-btn" onclick="ubahUkuranTeks(-1)">A-</button>
           <span id="fontHomeLbl" class="font-lbl">Normal</span>
@@ -1063,7 +1262,7 @@
         </button>
 
         <!-- TOMBOL LUPA NIS / HUBUNGI PEMBINA -->
-        <a id="linkLupaNis" class="help-wa-btn" href="https://wa.me/6285706244701?text=Assalamu'alaikum%20Ustadz%2FPembina%20Kamar%20Maqomin%20Amin%2009%2C%20saya%20wali%20santri%20mohon%20izin%20menanyakan%20Nomor%20Induk%20Santri%20(NIS)%20putra%20saya.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">
+        <a id="linkLupaNis" class="help-wa-btn" href="https://wa.me/6285706244701" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" style="font-size:1.15rem;"></i> Lupa NIS? Hubungi Pembina Kamar
         </a>
       </div>
@@ -1136,6 +1335,9 @@
           </div>
         </div>
         <div class="topbar-btns">
+          <button type="button" class="sound-btn" onclick="toggleEfekSuara(event)" title="Matikan Efek Suara">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
           <div class="font-ctrl" title="Ubah Ukuran Teks">
             <button type="button" class="font-btn" onclick="ubahUkuranTeks(-1)">A-</button>
             <span id="fontAppLbl" class="font-lbl">N</span>
@@ -1160,7 +1362,7 @@
         <button type="button" class="dnav-btn" data-tab="pelanggaran" onclick="pindahTab('pelanggaran')"><i class="fa-solid fa-clipboard-check"></i> Pelanggaran</button>
       </div>
 
-      <!-- TAB 1: HAFALAN (BLOK A HAFALAN RIIL + KONSISTENSI v4.0 + BLOK B REKAPAN SETORAN) -->
+      <!-- TAB 1: HAFALAN (BLOK A HAFALAN RIIL + KONSISTENSI + BLOK B REKAPAN SETORAN) -->
       <div id="pane-hafalan" class="app-pane active">
 
         <!-- PESAN MOTIVASI HALUS (MUNCUL BILA KURANG TARGET / STAGNAN 2+ PEKAN, NON-LIBUR) -->
@@ -1249,7 +1451,7 @@
           </div>
         </div>
 
-        <!-- STRIP RINGKASAN KONSISTENSI v4.0 -->
+        <!-- STRIP RINGKASAN KONSISTENSI -->
         <div class="konsistensi-strip" id="konsistensiStrip">
           <div class="kon-card">
             <div class="kon-ico kon-ico-1"><i class="fa-solid fa-seedling"></i></div>
@@ -1433,6 +1635,10 @@
             <div class="info-tile ortu-tile"><div class="info-lbl">Pekerjaan Ibu</div><div class="info-val" id="resPekerjaanIbu">-</div></div>
             <div class="info-tile ortu-tile"><div class="info-lbl">Nomor HP Ibu</div><div class="info-val" id="resHpIbu">-</div></div>
           </div>
+
+          <div class="privacy-note">
+            <i class="fa-solid fa-shield-halved" style="color:#065f46;"></i> Demi menjaga privasi wali santri, sebagian digit nomor HP disamarkan. Apabila terdapat perubahan nomor kontak aktif, silakan konfirmasi ke Pembina Kamar.
+          </div>
         </div>
       </div>
 
@@ -1482,7 +1688,7 @@
       <div class="footer-brand">Pengurus Kamar Maqomin Amin 09 &bull; PP Madrasatul Qur'an Tebuireng</div>
     </div>
 
-    <!-- NAVIGASI BAWAH HP (MURNI 4 PILIHAN) -->
+    <!-- NAVIGASI BAWAH HP (MURNI 4 PILIHAN, UKURAN TETAP PX) -->
     <nav class="bottom-nav">
       <button type="button" class="bnav-btn active" data-tab="hafalan" onclick="pindahTab('hafalan')">
         <i class="fa-solid fa-book-quran"></i><span>Hafalan</span>
@@ -1502,10 +1708,13 @@
     var API_URL = "https://script.google.com/macros/s/AKfycbwkimilgQq9LSHB_76eTzzjItmk-Jc_jOC8BMi6HlL7_LP-oFcop5CIBk8WilwSZygk/exec";
     var WA_PEMBINA = "6285706244701";
     var TOTAL_HALAMAN_QURAN = 604;
+    var API_TIMEOUT_MS = 18000;
     var STORAGE_RECENT_NIS = "ma09_wali_recent_nis_v4";
     var STORAGE_FONT_LVL = "ma09_wali_font_lvl_v4";
+    var STORAGE_SOUND_KEY = "ma09_wali_sound_v4";
 
     var nisAktif = "";
+    var tabAktif = "hafalan";
     var currentSantriNama = "";
     var currentPhotoFinalUrl = "";
     var currentHafalanStats = null;
@@ -1513,12 +1722,29 @@
     var cacheKeuangan = null;
     var cacheDaftarBulan = null;
     var cacheInventaris = null;
+
     var activeRequestId = 0;
+    var activeAbortController = null;
+    var cancelBtnTimer = null;
     var activePhotoToken = 0;
     var photoTimeoutId = null;
     var progressTimer = null;
+    var resizeTimer = null;
     var deferredPwaPrompt = null;
     var fontLevel = 0; // 0 = Normal, 1 = Besar, 2 = Ekstra
+
+    // Kontrol navigasi Back bawaan HP & anti-suara ganda
+    var ignoreNextPopstate = false;
+    var pendingLogoutConfirm = false;
+
+    // Status Efek Suara & Gelembung Interaktif (v4.2)
+    var soundEnabled = true;
+    var audioCtx = null;
+    var hasUserInteracted = false;
+    var lastHoverSoundTime = 0;
+    try {
+      soundEnabled = localStorage.getItem(STORAGE_SOUND_KEY) !== "off";
+    } catch (e) {}
 
     // Penyimpanan data kartu riwayat untuk tombol "Tampilkan Semua" (0 data terpotong)
     var dataKartuRiil = [];
@@ -1552,6 +1778,197 @@
     );
 
     // ============================================================
+    // PEMBUNGKUS NOTIFIKASI AMAN (CADANGAN JIKA CDN SWEETALERT GAGAL)
+    // ============================================================
+    function safeAlert(opts, fallbackMsg) {
+      if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
+        return Swal.fire(opts);
+      }
+      var msg = fallbackMsg || ((opts && opts.title ? opts.title + "\n\n" : "") + (opts && opts.text ? opts.text : ""));
+      if (opts && opts.showCancelButton) {
+        var ok = window.confirm(msg);
+        return Promise.resolve({ isConfirmed: ok, dismiss: ok ? null : "cancel" });
+      }
+      window.alert(msg);
+      return Promise.resolve({ isConfirmed: true });
+    }
+
+    // ============================================================
+    // MESIN EFEK GELEMBUNG RINGAN & SUARA INTERAKTIF (WEB AUDIO API)
+    // ============================================================
+    function isReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function getAudioCtx() {
+      if (!hasUserInteracted) return null;
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function playTone(freqStart, freqEnd, duration, vol, delay, type) {
+      if (!soundEnabled || !hasUserInteracted) return;
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+
+      function startOsc() {
+        try {
+          var now = ctx.currentTime + (delay || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freqStart, now);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      if (ctx.state === "suspended") {
+        ctx.resume().then(startOsc).catch(function() {});
+      } else {
+        startOsc();
+      }
+    }
+
+    function playBubbleSound(kind) {
+      if (!soundEnabled || !hasUserInteracted) return;
+      if (kind === "hover") {
+        if (!audioCtx || audioCtx.state !== "running") return;
+        playTone(540, 820, 0.055, 0.032, 0, "sine");
+      } else if (kind === "tap") {
+        playTone(340, 740, 0.085, 0.082, 0, "sine");
+        playTone(760, 980, 0.045, 0.028, 0.04, "triangle");
+      } else if (kind === "success") {
+        playTone(523.25, 587.33, 0.11, 0.075, 0, "sine");
+        playTone(659.25, 783.99, 0.16, 0.08, 0.09, "sine");
+      } else if (kind === "close") {
+        playTone(520, 270, 0.085, 0.06, 0, "sine");
+      }
+    }
+
+    function spawnTapBubbles(x, y) {
+      if (isReducedMotion()) return;
+      if (typeof x !== "number" || typeof y !== "number" || (x === 0 && y === 0)) return;
+
+      var rip = document.createElement("span");
+      rip.className = "tap-ripple";
+      rip.style.left = x + "px";
+      rip.style.top = y + "px";
+      document.body.appendChild(rip);
+      setTimeout(function() {
+        if (rip && rip.parentNode) rip.parentNode.removeChild(rip);
+      }, 520);
+
+      var jumlahPercik = window.innerWidth < 768 ? 4 : 5;
+      for (var i = 0; i < jumlahPercik; i++) {
+        var b = document.createElement("span");
+        b.className = "tap-bubble";
+        var sz = 6 + Math.floor(Math.random() * 8);
+        var bx = Math.round((Math.random() - 0.5) * 64);
+        var by = -Math.round(18 + Math.random() * 40);
+        b.style.width = sz + "px";
+        b.style.height = sz + "px";
+        b.style.left = (x - sz / 2) + "px";
+        b.style.top = (y - sz / 2) + "px";
+        b.style.setProperty("--bx", bx + "px");
+        b.style.setProperty("--by", by + "px");
+        document.body.appendChild(b);
+        (function(el) {
+          setTimeout(function() {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 640);
+        })(b);
+      }
+    }
+
+    function buatGelembungLatar() {
+      if (isReducedMotion() || document.querySelector(".bg-bubbles")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "bg-bubbles";
+      wrap.setAttribute("aria-hidden", "true");
+      var jumlah = window.innerWidth < 768 ? 6 : 12;
+      for (var i = 0; i < jumlah; i++) {
+        var b = document.createElement("span");
+        b.className = "bg-bubble" + (i % 3 === 0 ? " gold" : "");
+        var sz = 14 + Math.floor(Math.random() * 32);
+        b.style.width = sz + "px";
+        b.style.height = sz + "px";
+        b.style.left = Math.floor(Math.random() * 94) + "%";
+        b.style.animationDuration = (11 + Math.random() * 12).toFixed(1) + "s";
+        b.style.animationDelay = (-Math.random() * 16).toFixed(1) + "s";
+        b.style.setProperty("--drift", Math.round((Math.random() - 0.5) * 56) + "px");
+        wrap.appendChild(b);
+      }
+      document.body.insertBefore(wrap, document.body.firstChild);
+    }
+
+    function sinkronTombolSuara() {
+      var btns = document.querySelectorAll(".sound-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("is-muted", !soundEnabled);
+        btns[i].innerHTML = soundEnabled
+          ? '<i class="fa-solid fa-volume-high"></i>'
+          : '<i class="fa-solid fa-volume-xmark"></i>';
+        btns[i].title = soundEnabled ? "Matikan Efek Suara" : "Aktifkan Efek Suara";
+      }
+    }
+
+    function toggleEfekSuara(ev) {
+      if (ev) ev.stopPropagation();
+      hasUserInteracted = true;
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(STORAGE_SOUND_KEY, soundEnabled ? "on" : "off"); } catch (e) {}
+      sinkronTombolSuara();
+      if (soundEnabled) {
+        if (ev && typeof ev.clientX === "number" && typeof ev.clientY === "number") {
+          spawnTapBubbles(ev.clientX, ev.clientY);
+        }
+        playBubbleSound("tap");
+      }
+    }
+
+    var INTERACTIVE_SEL = "button, a.help-wa-btn, a.btn-wa-pembina-app, .pub-tile, .recent-nis-item, .foto-frame, .mini-avatar";
+
+    document.addEventListener("pointerdown", function(e) {
+      hasUserInteracted = true;
+      var target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+      if (!target || target.disabled) return;
+      if (target.classList.contains("sound-btn")) return;
+
+      spawnTapBubbles(e.clientX, e.clientY);
+      if (target.classList.contains("btn-back-pill") || target.classList.contains("btn-cancel-load")) return;
+      if (pendingLogoutConfirm && target.classList.contains("swal2-confirm")) return;
+      playBubbleSound("tap");
+    }, { passive: true });
+
+    document.addEventListener("keydown", function() {
+      hasUserInteracted = true;
+    }, { passive: true });
+
+    document.addEventListener("pointerover", function(e) {
+      if (e.pointerType !== "mouse" || !hasUserInteracted || !soundEnabled) return;
+      var target = e.target && e.target.closest ? e.target.closest(".pub-tile, .recent-nis-item, .bnav-btn, .dnav-btn, .install-card") : null;
+      if (!target) return;
+      if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+      var now = Date.now();
+      if (now - lastHoverSoundTime < 95) return;
+      lastHoverSoundTime = now;
+      playBubbleSound("hover");
+    }, { passive: true });
+
+    // ============================================================
     // AKSESIBILITAS UKURAN TEKS (A- / A+) & PENJELASAN BEDA RIIL/REKAP
     // ============================================================
     function terapkanUkuranTeks(lvl) {
@@ -1579,7 +1996,7 @@
     }
 
     function tampilInfoBedaRiilRekap() {
-      Swal.fire({
+      safeAlert({
         icon: 'info',
         title: 'Beda Hafalan Riil & Rekap Mingguan',
         html: '<div style="text-align:left; font-size:0.88rem; line-height:1.6;">' +
@@ -1588,7 +2005,7 @@
           '</div>',
         confirmButtonColor: '#065f46',
         confirmButtonText: 'Mengerti'
-      });
+      }, "1. Hafalan Riil (604 Halaman): Posisi hafalan murni ananda saat pendataan kamar.\n2. Rekapan Setoran Mingguan: Catatan aktivitas setoran harian selama sepekan.");
     }
 
     // ============================================================
@@ -1662,11 +2079,11 @@
       var nisStr = String(nis || "").trim();
       if (!nisStr) return;
       document.getElementById("inputNis").value = nisStr;
-      muatDataSantri(nisStr);
+      muatDataSantri(nisStr, false);
     }
 
     // ============================================================
-    // INISIALISASI PWA, DETEKSI BROWSER WA & INFO BERANDA
+    // INISIALISASI PWA, BACK BUTTON HP, DETEKSI WA & INFO BERANDA
     // ============================================================
     function isInAppBrowser() {
       var ua = navigator.userAgent || "";
@@ -1684,7 +2101,9 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./sw.js").catch(function() {});
+        navigator.serviceWorker.register("./sw.js").then(function(reg) {
+          if (reg && typeof reg.update === "function") reg.update();
+        }).catch(function() {});
       });
     }
 
@@ -1699,7 +2118,7 @@
       deferredPwaPrompt = null;
       var card = document.getElementById("btnInstallCard");
       if (card) card.style.display = "none";
-      Swal.fire({
+      safeAlert({
         icon: 'success',
         title: 'Aplikasi Terpasang!',
         text: 'Ikon Portal MA 09 sudah muncul di layar utama HP Bapak/Ibu.',
@@ -1707,8 +2126,24 @@
       });
     });
 
+    // Dukungan Tombol Back Bawaan HP agar kembali ke Beranda (tidak langsung menutup portal)
+    window.addEventListener("popstate", function() {
+      if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+      }
+      if (document.getElementById("loading-overlay").style.display === "flex") {
+        batalkanMuat();
+      }
+      if (document.getElementById("public-standalone-screen").style.display === "block") {
+        tutupPublik(true);
+      } else if (document.getElementById("app-screen").style.display === "block") {
+        lakukanLogout(true);
+      }
+    });
+
     function muatInfoBeranda() {
-      apiGet({ action: "infoBeranda" })
+      apiGet({ action: "infoBeranda" }, { trackAbort: false, timeoutMs: 12000 })
         .then(function(res) {
           if (!res || !res.ok) return;
 
@@ -1755,6 +2190,19 @@
     window.addEventListener("DOMContentLoaded", function() {
       try { localStorage.removeItem("ma09_wali_saved_nis"); } catch (e) {}
 
+      // Sinkronkan tautan WA Lupa NIS dari satu sumber variabel WA_PEMBINA
+      var linkLupa = document.getElementById("linkLupaNis");
+      if (linkLupa) {
+        var teksLupa = "Assalamu'alaikum Ustadz/Pembina Kamar Maqomin Amin 09, saya wali santri mohon izin menanyakan Nomor Induk Santri (NIS) putra saya. Terima kasih.";
+        linkLupa.href = "https://wa.me/" + WA_PEMBINA + "?text=" + encodeURIComponent(teksLupa);
+      }
+
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({ ma09View: "home" }, document.title, window.location.href);
+        }
+      } catch (e) {}
+
       try {
         var savedFont = parseInt(localStorage.getItem(STORAGE_FONT_LVL) || "0", 10);
         if (!isNaN(savedFont)) terapkanUkuranTeks(savedFont);
@@ -1767,6 +2215,8 @@
         document.getElementById("wa-browser-notice").style.display = "block";
       }
 
+      buatGelembungLatar();
+      sinkronTombolSuara();
       renderRecentNis();
       sinkronSemuaLabelToggle();
       muatInfoBeranda();
@@ -1777,13 +2227,21 @@
         var autoNis = (params.get("nis") || "").trim();
         if (autoNis) {
           document.getElementById("inputNis").value = autoNis;
-          muatDataSantri(autoNis);
+          muatDataSantri(autoNis, false);
         }
       } catch (e) {}
     });
 
     window.addEventListener("resize", function() {
       sinkronSemuaLabelToggle();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        var paneHaf = document.getElementById("pane-hafalan");
+        var appScr = document.getElementById("app-screen");
+        if (appScr && appScr.style.display === "block" && paneHaf && paneHaf.classList.contains("active") && currentHafalanStats) {
+          renderGrafik(currentHafalanStats);
+        }
+      }, 150);
     });
 
     function pasangAplikasiDiHp() {
@@ -1798,7 +2256,7 @@
       }
 
       if (isInAppBrowser()) {
-        Swal.fire({
+        safeAlert({
           icon: 'info',
           title: 'Buka Lewat Chrome Dulu',
           html: '<div style="text-align:left; font-size:0.9rem; line-height:1.6;">' +
@@ -1809,12 +2267,12 @@
             '</div>',
           confirmButtonColor: '#065f46',
           confirmButtonText: 'Mengerti'
-        });
+        }, "Ketuk titik tiga di pojok kanan atas WhatsApp, pilih Buka di Chrome, lalu ketuk Pasang Aplikasi di HP.");
         return;
       }
 
       if (isIosDevice()) {
-        Swal.fire({
+        safeAlert({
           icon: 'info',
           title: 'Pasang di iPhone (Safari)',
           html: '<div style="text-align:left; font-size:0.9rem; line-height:1.6;">' +
@@ -1824,11 +2282,11 @@
             '</div>',
           confirmButtonColor: '#065f46',
           confirmButtonText: 'Mengerti'
-        });
+        }, "Ketuk ikon Bagikan di Safari, pilih Tambah ke Layar Utama, lalu ketuk Tambah.");
         return;
       }
 
-      Swal.fire({
+      safeAlert({
         icon: 'info',
         title: 'Cara Pasang di Layar HP',
         html: '<div style="text-align:left; font-size:0.9rem; line-height:1.6;">' +
@@ -1838,18 +2296,89 @@
           '</div>',
         confirmButtonColor: '#065f46',
         confirmButtonText: 'Mengerti'
-      });
+      }, "Ketuk titik tiga di pojok kanan atas Google Chrome, lalu pilih Tambahkan ke layar utama / Instal aplikasi.");
     }
 
     // ============================================================
-    // HELPER UMUM, FORMAT REKAP, FOTO CEPAT + TIMEOUT & PERBESAR FOTO
+    // HELPER API DENGAN TIMEOUT 18 DETIK + TOMBOL BATAL LOADING
     // ============================================================
-    function apiGet(params) {
+    function apiGet(params, opts) {
+      opts = opts || {};
+      var trackAbort = opts.trackAbort !== false;
+      var timeoutMs = opts.timeoutMs || API_TIMEOUT_MS;
       var q = new URLSearchParams(params).toString();
-      return fetch(API_URL + "?" + q, { method: "GET", redirect: "follow" })
-        .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      var fetchOpts = { method: "GET", redirect: "follow" };
+      var ctrl = null;
+      var timerId = null;
+      var timedOut = false;
+
+      if (typeof AbortController !== "undefined") {
+        ctrl = new AbortController();
+        fetchOpts.signal = ctrl.signal;
+        if (trackAbort) {
+          if (activeAbortController) {
+            try { activeAbortController.abort(); } catch (e) {}
+          }
+          activeAbortController = ctrl;
+        }
+        timerId = setTimeout(function() {
+          timedOut = true;
+          try { ctrl.abort(); } catch (e) {}
+        }, timeoutMs);
+      }
+
+      return fetch(API_URL + "?" + q, fetchOpts)
+        .then(function(r) {
+          if (timerId) clearTimeout(timerId);
+          if (trackAbort && activeAbortController === ctrl) activeAbortController = null;
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .catch(function(err) {
+          if (timerId) clearTimeout(timerId);
+          if (trackAbort && activeAbortController === ctrl) activeAbortController = null;
+          if (timedOut) {
+            var tErr = new Error("TIMEOUT");
+            tErr.isTimeout = true;
+            throw tErr;
+          }
+          throw err;
+        });
     }
 
+    function showLoader(judul) {
+      document.getElementById("loading-title").innerText = judul || "Memuat Data...";
+      var btnCancel = document.getElementById("btnCancelLoad");
+      if (btnCancel) btnCancel.style.display = "none";
+      if (cancelBtnTimer) { clearTimeout(cancelBtnTimer); cancelBtnTimer = null; }
+      cancelBtnTimer = setTimeout(function() {
+        if (btnCancel) btnCancel.style.display = "inline-flex";
+      }, 3500);
+      document.getElementById("loading-overlay").style.display = "flex";
+    }
+
+    function hideLoader() {
+      if (cancelBtnTimer) { clearTimeout(cancelBtnTimer); cancelBtnTimer = null; }
+      var btnCancel = document.getElementById("btnCancelLoad");
+      if (btnCancel) btnCancel.style.display = "none";
+      document.getElementById("loading-overlay").style.display = "none";
+    }
+
+    function batalkanMuat() {
+      activeRequestId++;
+      if (activeAbortController) {
+        try { activeAbortController.abort(); } catch (e) {}
+        activeAbortController = null;
+      }
+      var btnCari = document.getElementById("btnCariHome");
+      if (btnCari) btnCari.disabled = false;
+      hideLoader();
+      playBubbleSound("close");
+    }
+
+    // ============================================================
+    // HELPER FORMAT, SENSOR PRIVASI NO HP, FOTO & PERBESAR FOTO
+    // ============================================================
     function escapeHTML(str) {
       if (str === null || str === undefined) return "";
       return String(str).replace(/[&<>'"]/g, function(t) {
@@ -1859,6 +2388,19 @@
 
     function formatCellWithBr(str) {
       return escapeHTML(str).replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+    }
+
+    function sensorNoHp(hpRaw) {
+      var s = String(hpRaw || "").trim();
+      if (!s || s === "-") return "-";
+      var clean = s.replace(/[^\d+]/g, "");
+      if (clean.length < 7) return s;
+      if (clean.length <= 9) {
+        return clean.slice(0, 3) + "-xxx-" + clean.slice(-3);
+      }
+      var prefix = clean.indexOf("+62") === 0 ? clean.slice(0, 5) : clean.slice(0, 4);
+      var suffix = clean.slice(-4);
+      return prefix + "-xxxx-" + suffix;
     }
 
     function formatRekapTambahan(v) {
@@ -1885,14 +2427,6 @@
       var s = String(v || "").trim();
       if (!s || s === "-") return "-";
       return /^\d+$/.test(s) ? ("Hal. " + s + " / " + TOTAL_HALAMAN_QURAN) : s;
-    }
-
-    function showLoader(judul) {
-      document.getElementById("loading-title").innerText = judul || "Memuat Data...";
-      document.getElementById("loading-overlay").style.display = "flex";
-    }
-    function hideLoader() {
-      document.getElementById("loading-overlay").style.display = "none";
     }
 
     function ekstrakDriveId(url) {
@@ -1986,18 +2520,18 @@
 
     function perbesarFotoSantri() {
       if (!currentPhotoFinalUrl) return;
-      Swal.fire({
+      safeAlert({
         title: currentSantriNama || "Foto Santri",
         imageUrl: currentPhotoFinalUrl,
         imageAlt: currentSantriNama || "Foto Santri",
         imageWidth: 280,
         confirmButtonColor: '#065f46',
         confirmButtonText: 'Tutup'
-      });
+      }, "Foto: " + (currentSantriNama || "Santri"));
     }
 
     // ============================================================
-    // TOGGLE MODE KARTU <-> TABEL & RENDER KARTU RIWAYAT (HP-FRIENDLY)
+    // TOGGLE MODE KARTU <-> TABEL & RENDER KARTU RIWAYAT (TERBARU DI ATAS)
     // ============================================================
     function isBoxShowingTable(wrapEl) {
       if (!wrapEl) return false;
@@ -2046,6 +2580,19 @@
         if (cells.length >= batasKolom) hasil.push(cells);
       }
       return hasil;
+    }
+
+    function balikUrutanTrHtml(htmlRows, minCols) {
+      if (!htmlRows || !String(htmlRows).trim()) return "";
+      var batasKolom = minCols || 1;
+      var tbl = document.createElement("table");
+      var tb = document.createElement("tbody");
+      tb.innerHTML = htmlRows;
+      tbl.appendChild(tb);
+      var trs = Array.prototype.slice.call(tb.querySelectorAll("tr"));
+      var valid = trs.filter(function(tr) { return tr.querySelectorAll("td").length >= batasKolom; });
+      if (valid.length <= 1) return htmlRows;
+      return valid.reverse().map(function(tr) { return tr.outerHTML; }).join("");
     }
 
     function renderKartuRiil() {
@@ -2110,7 +2657,7 @@
             '<div>Tambahan: <b>' + escapeHTML(formatRekapTambahan(r.tambahan)) + '</b></div>' +
             '<div>Murojaah: <b>' + escapeHTML(formatRekapMurojaah(r.murojaah)) + '</b></div>' +
             '<div>Keaktifan: <b>' + escapeHTML(formatRekapKeaktifan(r.keaktifan)) + '</b></div>' +
-            '<div>Hal. Terakhir: <b>' + escapeHTML(r.halamanTerakhir || "-") + '</b></div>' +
+            '<div>Hal. Terakhir: <b>' + escapeHTML(formatRekapHalaman(r.halamanTerakhir)) + '</b></div>' +
           '</div>' +
           (ketStr && ketStr !== "-" ? ('<div class="hc-note"><i class="fa-solid fa-note-sticky" style="color:#d97706;"></i> <b>Keterangan:</b> ' + escapeHTML(ketStr) + '</div>') : '') +
         '</div>';
@@ -2165,26 +2712,32 @@
     }
 
     // ============================================================
-    // MASUK & KELUAR (LOGOUT PENUH DENGAN KONFIRMASI)
+    // MASUK & KELUAR (LOGOUT PENUH + SINKRON RIWAYAT BACK HP)
     // ============================================================
     function cariSantriDariInput() {
       var inp = document.getElementById("inputNis");
       var nis = String(inp.value || "").trim();
       if (!nis) {
-        Swal.fire({ icon: 'warning', title: 'NIS Belum Diisi', text: 'Silakan ketik Nomor Induk Santri (NIS) terlebih dahulu.', confirmButtonColor: '#065f46' });
+        safeAlert({
+          icon: 'warning',
+          title: 'NIS Belum Diisi',
+          text: 'Silakan ketik Nomor Induk Santri (NIS) terlebih dahulu.',
+          confirmButtonColor: '#065f46'
+        });
         return;
       }
       inp.blur();
-      muatDataSantri(nis);
+      muatDataSantri(nis, false);
     }
 
     function muatUlangSantriAktif() {
       if (!nisAktif) return;
-      muatDataSantri(nisAktif);
+      muatDataSantri(nisAktif, true);
     }
 
     function konfirmasiKeluar() {
-      Swal.fire({
+      pendingLogoutConfirm = true;
+      safeAlert({
         icon: 'question',
         title: 'Keluar dari Data Santri?',
         text: 'Anda akan kembali ke Halaman Depan (pintasan NIS tetap tersimpan di HP ini agar mudah dibuka lagi).',
@@ -2194,17 +2747,26 @@
         confirmButtonText: 'Ya, Keluar',
         cancelButtonText: 'Batal'
       }).then(function(res) {
-        if (res.isConfirmed) lakukanLogout();
+        pendingLogoutConfirm = false;
+        if (res && res.isConfirmed) lakukanLogout(false);
       });
     }
 
-    function lakukanLogout() {
+    function lakukanLogout(fromPopstate) {
       activeRequestId++;
       activePhotoToken++;
+      if (activeAbortController) {
+        try { activeAbortController.abort(); } catch (e) {}
+        activeAbortController = null;
+      }
       if (photoTimeoutId) { clearTimeout(photoTimeoutId); photoTimeoutId = null; }
       if (progressTimer) { clearTimeout(progressTimer); progressTimer = null; }
 
+      hideLoader();
+      playBubbleSound("close");
+
       nisAktif = "";
+      tabAktif = "hafalan";
       currentSantriNama = "";
       currentPhotoFinalUrl = "";
       currentHafalanStats = null;
@@ -2214,6 +2776,9 @@
         chartInstance.destroy();
         chartInstance = null;
       }
+
+      var btnCari = document.getElementById("btnCariHome");
+      if (btnCari) btnCari.disabled = false;
 
       document.getElementById("hfProgressFill").style.width = "0%";
       document.getElementById("resHafalan").innerHTML = "";
@@ -2231,10 +2796,14 @@
       document.getElementById("public-standalone-screen").style.display = "none";
       document.getElementById("home-screen").style.display = "block";
 
-      // Bersihkan parameter ?nis=... di URL agar tidak auto-login lagi saat refresh
+      // Sinkronkan riwayat browser & bersihkan parameter ?nis=...
       try {
-        if (window.location.search && window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
+        if (!fromPopstate && window.history && window.history.state && window.history.state.ma09View === "santri") {
+          ignoreNextPopstate = true;
+          window.history.back();
+          setTimeout(function() { ignoreNextPopstate = false; }, 350);
+        } else if (window.location.search && window.history && window.history.replaceState) {
+          window.history.replaceState({ ma09View: "home" }, document.title, window.location.pathname);
         }
       } catch (e) {}
 
@@ -2243,7 +2812,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function muatDataSantri(nis) {
+    function muatDataSantri(nis, keepTab) {
       var myReq = ++activeRequestId;
       var btnCari = document.getElementById("btnCariHome");
       if (btnCari) btnCari.disabled = true;
@@ -2256,7 +2825,7 @@
           hideLoader();
 
           if (!res || res.error || !res.ditemukan) {
-            Swal.fire({
+            safeAlert({
               icon: 'warning',
               title: 'NIS Tidak Ditemukan',
               text: (res && res.error) ? res.error : 'Pastikan Nomor Induk Santri sudah benar.',
@@ -2265,8 +2834,8 @@
               cancelButtonColor: '#15803d',
               confirmButtonText: 'Coba Lagi',
               cancelButtonText: 'Tanya Pembina (WA)'
-            }).then(function(r) {
-              if (r.dismiss === Swal.DismissReason.cancel) {
+            }, "NIS tidak ditemukan. Pastikan Nomor Induk Santri sudah benar.").then(function(r) {
+              if (r && r.dismiss === "cancel") {
                 var pesan = "Assalamu'alaikum Ustadz/Pembina Kamar Maqomin Amin 09, saya wali santri mohon bantuan pengecekan Nomor Induk Santri (NIS) putra saya. Terima kasih.";
                 window.open("https://wa.me/" + WA_PEMBINA + "?text=" + encodeURIComponent(pesan), "_blank", "noopener,noreferrer");
               }
@@ -2274,6 +2843,7 @@
             return;
           }
 
+          var wasInApp = document.getElementById("app-screen").style.display === "block";
           var bio = res.bio || {};
           nisAktif = bio.nis || nis;
           currentSantriNama = bio.nama || "";
@@ -2285,15 +2855,27 @@
           document.getElementById("app-screen").style.display = "block";
           document.body.classList.add("app-mode");
 
+          if (!wasInApp) {
+            try {
+              if (window.history && window.history.pushState && (!window.history.state || window.history.state.ma09View !== "santri")) {
+                window.history.pushState({ ma09View: "santri" }, document.title, window.location.pathname);
+              }
+            } catch (e) {}
+          }
+
           sinkronSemuaLabelToggle();
-          pindahTab("hafalan");
+          pindahTab(keepTab ? tabAktif : "hafalan");
+          playBubbleSound("success");
           window.scrollTo({ top: 0, behavior: 'smooth' });
         })
-        .catch(function() {
+        .catch(function(err) {
           if (myReq !== activeRequestId) return;
           if (btnCari) btnCari.disabled = false;
           hideLoader();
-          Swal.fire({ icon: 'error', title: 'Koneksi Terputus', text: 'Periksa jaringan internet Bapak/Ibu lalu coba kembali.', confirmButtonColor: '#065f46' });
+          var pesanErr = (err && err.isTimeout)
+            ? 'Server terlalu lama merespons. Periksa sinyal internet Bapak/Ibu lalu coba kembali.'
+            : 'Periksa jaringan internet Bapak/Ibu lalu coba kembali.';
+          safeAlert({ icon: 'error', title: 'Koneksi Terkendala', text: pesanErr, confirmButtonColor: '#065f46' });
         });
     }
 
@@ -2313,7 +2895,7 @@
       var pesanPembina = "Assalamu'alaikum Ustadz Pembina Kamar Maqomin Amin 09, saya wali santri dari " + (bio.nama || "") + " (NIS " + (bio.nis || "") + "). Izin bertanya terkait perkembangan ananda.";
       document.getElementById("btnWaPembinaApp").href = "https://wa.me/" + WA_PEMBINA + "?text=" + encodeURIComponent(pesanPembina);
 
-      // Pesan Motivasi Halus v4.0 (Non-Libur)
+      // Pesan Motivasi Halus (Non-Libur)
       var boxMot = document.getElementById("motivasiHalusCard");
       if (sk.mode !== "LIBUR" && (rk.kurangBeruntun || st.stagnanBeruntun)) {
         var teksMot = "";
@@ -2344,16 +2926,16 @@
       document.getElementById("resTahun").innerText = bio.tahunMasuk || "-";
       document.getElementById("resAlamat").innerText = bio.alamat || "-";
 
-      // Tab Orang Tua
+      // Tab Orang Tua (Nomor HP disamarkan sebagian demi privasi)
       document.getElementById("resAyah").innerText = ortu.ayah || "-";
       document.getElementById("resPekerjaanAyah").innerText = ortu.pekerjaanAyah || "-";
-      document.getElementById("resHpAyah").innerText = ortu.hpAyah || "-";
+      document.getElementById("resHpAyah").innerText = sensorNoHp(ortu.hpAyah);
       document.getElementById("resIbu").innerText = ortu.ibu || "-";
       document.getElementById("resPekerjaanIbu").innerText = ortu.pekerjaanIbu || "-";
-      document.getElementById("resHpIbu").innerText = ortu.hpIbu || "-";
+      document.getElementById("resHpIbu").innerText = sensorNoHp(ortu.hpIbu);
 
       // ============================================================
-      // BLOK A: HAFALAN RIIL (STANDAR 604 HALAMAN) + KONSISTENSI v4.0
+      // BLOK A: HAFALAN RIIL (STANDAR 604 HALAMAN) + KONSISTENSI
       // ============================================================
       currentHafalanStats = st;
       var heroCard = document.getElementById("kartuHeroHafalan");
@@ -2415,7 +2997,7 @@
         bmStrip.style.display = "none";
       }
 
-      // Isi Strip Konsistensi v4.0
+      // Isi Strip Konsistensi
       document.getElementById("konTumbuhVal").innerText = st.isKhatam ? "Khatam 30 Juz" : ("+" + (st.totalPertumbuhanHalaman || 0) + " Halaman");
       document.getElementById("konTumbuhSub").innerText = (st.posisiAwalRiil && st.posisiAwalRiil !== "-")
         ? ("Sejak " + st.posisiAwalRiil + " (" + (st.tanggalAwalRiil || "-") + ")")
@@ -2438,12 +3020,15 @@
         document.getElementById("konAktifSub").innerText = "Belum ada rekapan tercatat";
       }
 
-      // Tabel & Kartu Riwayat Hafalan Riil (Kartu HP terbaru di atas, validasi min 6 kolom)
+      // Tabel & Kartu Riwayat Hafalan Riil (Keduanya seragam: terbaru di atas)
       var emptyHaf = st.isKhatam
         ? "<tr><td colspan='7' style='padding:1.4rem; font-weight:700; color:#047857;'>Alhamdulillah, ananda telah khatam 30 Juz dan kini fokus pada murojaah.</td></tr>"
         : "<tr><td colspan='7' style='padding:1.4rem; font-weight:600; color:#64748b;'>Belum ada riwayat hafalan riil yang tercatat.</td></tr>";
-      document.getElementById("resHafalan").innerHTML = res.hafalanHTML || emptyHaf;
-      dataKartuRiil = ekstrakBarisHtml(res.hafalanHTML, 6).reverse();
+      var rowsRiilArr = ekstrakBarisHtml(res.hafalanHTML, 6);
+      document.getElementById("resHafalan").innerHTML = rowsRiilArr.length > 0
+        ? balikUrutanTrHtml(res.hafalanHTML, 6)
+        : emptyHaf;
+      dataKartuRiil = rowsRiilArr.slice().reverse();
       renderKartuRiil();
 
       // ============================================================
@@ -2539,15 +3124,15 @@
       dataKartuRekap = Array.isArray(rk.riwayat) ? rk.riwayat : [];
       renderKartuRekap();
 
-      // Tab Pelanggaran (Ringkasan + Tabel + Kartu HP, validasi min 6 kolom)
+      // Tab Pelanggaran (Ringkasan dari akumulasi terakhir; Tabel & Kartu seragam terbaru di atas)
       var tbodyPlg = document.getElementById("resPelanggaran");
       var rowsPlgArr = ekstrakBarisHtml(res.pelanggaranHTML, 6);
       if (rowsPlgArr.length > 0) {
-        tbodyPlg.innerHTML = res.pelanggaranHTML;
         var lastCells = rowsPlgArr[rowsPlgArr.length - 1];
         setKartuPlg("cardPlgKamar", "cntPlgKamar", parseInt(lastCells[2], 10) || 0);
         setKartuPlg("cardPlgKomplek", "cntPlgKomplek", parseInt(lastCells[3], 10) || 0);
         setKartuPlg("cardPlgPondok", "cntPlgPondok", parseInt(lastCells[4], 10) || 0);
+        tbodyPlg.innerHTML = balikUrutanTrHtml(res.pelanggaranHTML, 6);
         dataKartuPlg = rowsPlgArr.slice().reverse();
       } else {
         tbodyPlg.innerHTML = "<tr><td colspan='7' style='padding:1.4rem; font-weight:700; color:#059669;'>Alhamdulillah, tidak ada catatan pelanggaran.</td></tr>";
@@ -2682,6 +3267,10 @@
     }
 
     function pindahTab(nama) {
+      var targetPane = document.getElementById("pane-" + nama);
+      if (!targetPane) nama = "hafalan";
+      tabAktif = nama;
+
       var panes = document.querySelectorAll(".app-pane");
       for (var i = 0; i < panes.length; i++) panes[i].classList.remove("active");
       document.getElementById("pane-" + nama).classList.add("active");
@@ -2707,16 +3296,36 @@
       document.getElementById("keuangan-module").style.display = (jenis === "keuangan") ? "block" : "none";
       document.getElementById("inventaris-module").style.display = (jenis === "inventaris") ? "block" : "none";
 
+      try {
+        if (window.history && window.history.pushState && (!window.history.state || window.history.state.ma09View !== "publik")) {
+          window.history.pushState({ ma09View: "publik" }, document.title, window.location.pathname);
+        }
+      } catch (e) {}
+
       if (jenis === "keuangan") muatKeuangan();
       else muatInventaris();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function tutupPublik() {
+    function tutupPublik(fromPopstate) {
       activeRequestId++;
+      if (activeAbortController) {
+        try { activeAbortController.abort(); } catch (e) {}
+        activeAbortController = null;
+      }
       hideLoader();
+      playBubbleSound("close");
       document.getElementById("public-standalone-screen").style.display = "none";
       document.getElementById("home-screen").style.display = "block";
+
+      try {
+        if (!fromPopstate && window.history && window.history.state && window.history.state.ma09View === "publik") {
+          ignoreNextPopstate = true;
+          window.history.back();
+          setTimeout(function() { ignoreNextPopstate = false; }, 350);
+        }
+      } catch (e) {}
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2783,7 +3392,7 @@
     }
 
     function muatDaftarBulanKeuangan() {
-      apiGet({ action: "daftarBulan" }).then(function(bRes) {
+      apiGet({ action: "daftarBulan" }, { trackAbort: false, timeoutMs: 12000 }).then(function(bRes) {
         var list = (bRes && Array.isArray(bRes.data)) ? bRes.data : [];
         if (list.length > 0) {
           cacheDaftarBulan = list;
@@ -2814,11 +3423,12 @@
           cacheKeuangan = res;
           renderStyledTable(res.data, "headKeuangan", "resKeuangan");
         })
-        .catch(function() {
+        .catch(function(err) {
           if (myReq !== activeRequestId) return;
           hideLoader();
-          document.getElementById("resKeuangan").innerHTML = "<tr><td colspan='12' style='color:#dc2626; font-weight:700;'>Gagal terhubung ke server. Periksa koneksi internet Bapak/Ibu.</td></tr>";
-          Swal.fire({ icon: 'error', title: 'Gagal Memuat', text: 'Tidak dapat mengambil data keuangan saat ini.', confirmButtonColor: '#065f46' });
+          var msg = (err && err.isTimeout) ? "Waktu muat habis. Periksa sinyal internet Bapak/Ibu." : "Tidak dapat mengambil data keuangan saat ini.";
+          document.getElementById("resKeuangan").innerHTML = "<tr><td colspan='12' style='color:#dc2626; font-weight:700;'>" + escapeHTML(msg) + "</td></tr>";
+          safeAlert({ icon: 'error', title: 'Gagal Memuat', text: msg, confirmButtonColor: '#065f46' });
         });
     }
 
@@ -2838,12 +3448,13 @@
           }
           renderStyledTable(res.data, "headPengeluaran", "resPengeluaran");
         })
-        .catch(function() {
+        .catch(function(err) {
           if (myReq !== activeRequestId) return;
           hideLoader();
+          var msg = (err && err.isTimeout) ? "Waktu muat habis untuk bulan " + bulan + "." : "Gagal mengambil rincian pengeluaran bulan " + bulan + ".";
           document.getElementById("headPengeluaran").innerHTML = "";
-          document.getElementById("resPengeluaran").innerHTML = "<tr><td colspan='10' style='color:#dc2626; font-weight:700;'>Gagal memuat rincian bulan " + escapeHTML(bulan) + ". Periksa koneksi lalu coba lagi.</td></tr>";
-          Swal.fire({ icon: 'error', title: 'Koneksi Terputus', text: 'Gagal mengambil rincian pengeluaran bulan ' + bulan + '.', confirmButtonColor: '#065f46' });
+          document.getElementById("resPengeluaran").innerHTML = "<tr><td colspan='10' style='color:#dc2626; font-weight:700;'>" + escapeHTML(msg) + "</td></tr>";
+          safeAlert({ icon: 'error', title: 'Koneksi Terkendala', text: msg, confirmButtonColor: '#065f46' });
         });
     }
 
@@ -2868,12 +3479,13 @@
           cacheInventaris = res;
           renderInventaris(res, "");
         })
-        .catch(function() {
+        .catch(function(err) {
           if (myReq !== activeRequestId) return;
           hideLoader();
+          var msg = (err && err.isTimeout) ? "Waktu muat habis. Periksa sinyal internet Bapak/Ibu." : "Tidak dapat mengambil data inventaris saat ini.";
           document.getElementById("headInventaris").innerHTML = "";
-          document.getElementById("resInventaris").innerHTML = "<tr><td colspan='10' style='color:#dc2626; font-weight:700;'>Gagal terhubung ke server. Periksa koneksi lalu coba lagi.</td></tr>";
-          Swal.fire({ icon: 'error', title: 'Gagal Memuat', text: 'Tidak dapat mengambil data inventaris saat ini.', confirmButtonColor: '#065f46' });
+          document.getElementById("resInventaris").innerHTML = "<tr><td colspan='10' style='color:#dc2626; font-weight:700;'>" + escapeHTML(msg) + "</td></tr>";
+          safeAlert({ icon: 'error', title: 'Gagal Memuat', text: msg, confirmButtonColor: '#065f46' });
         });
     }
 
@@ -2885,7 +3497,7 @@
 
     function renderInventaris(res, keyword) {
       var data = (res && Array.isArray(res.data)) ? res.data : [];
-      if (data.length === 0) {
+      if (data.length === 0 || !Array.isArray(data[0]) || data[0].length === 0) {
         document.getElementById("headInventaris").innerHTML = "";
         document.getElementById("resInventaris").innerHTML = "<tr><td colspan='10'>Belum ada data inventaris.</td></tr>";
         return;
