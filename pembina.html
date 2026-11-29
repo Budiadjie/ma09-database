@@ -37,6 +37,7 @@
       background-size: 22px 22px; color: var(--text); font-size: 15px; line-height: 1.5;
       -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
     }
+    button, input, select, textarea { font-family: inherit; }
     body.dash-active { padding-bottom: 98px; }
     body.role-pengurus .pembina-only { display: none !important; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -56,16 +57,28 @@
 
     /* LOGIN SCREEN */
     #login-screen {
-      min-height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+      position: relative; z-index: 1;
+      min-height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center;
+      padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem 1.25rem;
       background: radial-gradient(circle at 18% 18%, rgba(16,185,129,0.34), transparent 45%),
         radial-gradient(circle at 85% 82%, rgba(251,191,36,0.22), transparent 42%),
         linear-gradient(145deg, #022c22 0%, #065f46 52%, #0f766e 100%);
     }
     .login-box {
+      position: relative;
       width: 100%; max-width: 400px; background: rgba(255,255,255,0.97); border-radius: 26px;
       padding: 2.1rem 1.65rem 1.75rem; text-align: center; border: 1px solid rgba(255,255,255,0.65);
       box-shadow: 0 28px 56px rgba(2,44,34,0.42); animation: fadeUp 0.35s ease;
     }
+    .pm-sound-login-btn {
+      position: absolute; top: 14px; right: 14px;
+      width: 36px; height: 36px; border-radius: 11px;
+      border: 1.5px solid #e2e8f0; background: #f8fafc; color: #065f46;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; cursor: pointer;
+    }
+    .pm-sound-login-btn:hover { background: #ecfdf5; border-color: #a7f3d0; }
+    .pm-sound-login-btn.is-muted { color: #94a3b8; background: #f1f5f9; }
     .login-logo-ring { width: 86px; height: 86px; margin: 0 auto 1rem; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #10b981, #fbbf24); box-shadow: 0 8px 20px rgba(6,95,70,0.22); }
     .login-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: white; padding: 3px; display: block; }
     .login-badge { display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 3px 12px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 8px; }
@@ -80,9 +93,9 @@
     .btn-install-login { width: 100%; margin-top: 12px; padding: 0.82rem 1rem; border-radius: 14px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
     /* TOPBAR & CONTAINER */
-    #dashboard-screen { display: none; width: 100%; max-width: 100%; }
+    #dashboard-screen { display: none; position: relative; z-index: 1; width: 100%; max-width: 100%; }
     .topbar {
-      width: 100%; color: white; padding: 1.2rem 1rem 2.45rem;
+      width: 100%; color: white; padding: calc(1.2rem + env(safe-area-inset-top)) 1rem 2.45rem;
       border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; box-shadow: var(--shadow-md);
       background: radial-gradient(circle at 12% 20%, rgba(52,211,153,0.28), transparent 45%),
         radial-gradient(circle at 88% 15%, rgba(253,230,138,0.18), transparent 40%),
@@ -97,6 +110,8 @@
     .topbar-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .btn-top { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(6px); padding: 0.48rem 0.74rem; border-radius: 11px; font-weight: 700; font-size: 0.76rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
     .btn-top:hover { background: rgba(255,255,255,0.26); }
+    .btn-top.pm-sound-top { padding: 0.48rem 0.64rem; }
+    .btn-top.pm-sound-top.is-muted { opacity: 0.65; background: rgba(15, 23, 42, 0.28); }
     .btn-top-install { background: rgba(251,191,36,0.22); border-color: rgba(253,230,138,0.55); color: #fef3c7; }
     .btn-top-logout { background: rgba(254,226,226,0.94); color: #b91c1c; border-color: #fecaca; }
     .container { width: 100%; max-width: 1140px; margin: -1.55rem auto 0; padding: 0 0.95rem; position: relative; z-index: 10; min-width: 0; }
@@ -107,13 +122,14 @@
     .dnav-btn.active { background: linear-gradient(135deg, #065f46, #059669); color: white; box-shadow: 0 5px 12px rgba(6,95,70,0.24); }
     .dnav-btn.rekap-nav.active { background: linear-gradient(135deg, #b45309, #d97706); box-shadow: 0 5px 12px rgba(180,83,9,0.24); }
     .nav-pill-count { background: #ef4444; color: white; font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 99px; display: none; }
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; width: 100%; max-width: 100vw; background: rgba(255,255,255,0.97); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 7px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }
-    .bnav-btn { position: relative; border: none; background: transparent; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 7px 2px; border-radius: 13px; cursor: pointer; font-size: 0.7rem; font-weight: 700; }
-    .bnav-btn i { font-size: 1.15rem; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; width: 100%; max-width: 100vw; background: rgba(255,255,255,0.98); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 7px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }
+    .bnav-btn { position: relative; border: none; background: transparent; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 7px 2px; border-radius: 13px; cursor: pointer; font-size: 11px; font-weight: 700; min-width: 0; }
+    .bnav-btn i { font-size: 19px; }
+    .bnav-btn span { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bnav-btn.active { color: var(--primary); background: #ecfdf5; font-weight: 800; }
     .bnav-btn.rekap-nav.active { color: var(--gold-deep); background: #fffbeb; }
     .bnav-dot { position: absolute; top: 3px; right: 14%; background: #dc2626; color: white; font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 99px; display: none; }
-    .main-view { display: none; width: 100%; min-width: 0; animation: fadeUp 0.25s ease; }
+    .main-view { display: none; width: 100%; min-width: 0; }
     .main-view.active { display: block; }
 
     /* BERANDA, KPI & ALAT CEPAT */
@@ -131,7 +147,7 @@
     .quick-tools-bar { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; margin-bottom: 14px; }
     .qtool-btn {
       background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 0.85rem 1rem;
-      display: flex; align-items: center; gap: 11px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.16s;
+      display: flex; align-items: center; gap: 11px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm);
     }
     .qtool-btn:hover { transform: translateY(-1px); border-color: #6ee7b7; box-shadow: var(--shadow-hover); }
     .qtool-ico { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; color: white; }
@@ -245,7 +261,6 @@
     .btn-save-mass { padding: 0.72rem 1.15rem; border: none; border-radius: 12px; background: linear-gradient(135deg, #059669, #10b981); color: white; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
     .btn-save-mass.amber { background: linear-gradient(135deg, #b45309, #d97706); }
     .btn-save-mass:disabled { opacity: 0.45; cursor: not-allowed; }
-
     /* DAFTAR SANTRI & WA */
     .sent-progress-card { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 0.95rem 1.1rem; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
     .sp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 800; margin-bottom: 7px; }
@@ -302,9 +317,9 @@
     .btn-card-open { padding: 0.68rem 0.4rem; border: none; border-radius: 12px; background: linear-gradient(135deg, #065f46, #0d9488); color: white; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
 
     /* MODAL MULTI-TAB */
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.68); backdrop-filter: blur(4px); z-index: 1000; align-items: flex-start; justify-content: center; padding: 0.85rem; overflow-y: auto; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.48); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1000; align-items: flex-start; justify-content: center; padding: 0.85rem; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 760px; background: white; border-radius: 24px; box-shadow: 0 28px 56px rgba(0,0,0,0.3); overflow: hidden; margin: auto; animation: fadeUp 0.2s ease; }
+    .modal-box { width: 100%; max-width: 760px; background: white; border-radius: 24px; box-shadow: 0 28px 56px rgba(0,0,0,0.3); overflow: hidden; margin: auto; }
     .modal-header { background: linear-gradient(135deg, #064e3b, #0d9488); color: white; padding: 1.05rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
     .modal-header h2 { margin: 0; font-size: 1.04rem; font-weight: 800; line-height: 1.25; }
@@ -429,19 +444,147 @@
       .mtab-btn { font-size: 0.8rem; }
     }
     @media (min-width: 1024px) { .santri-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+    /* ============================================================
+       ANIMASI INTERAKTIF, GELEMBUNG RINGAN & POPUP BURAM (v4.1)
+       ============================================================ */
+    .pm-bg-bubbles {
+      position: fixed; inset: 0; z-index: 0;
+      overflow: hidden; pointer-events: none;
+    }
+    .pm-bg-bubble {
+      position: absolute; bottom: -80px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(13, 148, 136, 0.17);
+      animation: pmFloatBubbleUp linear infinite;
+    }
+    .pm-bg-bubble.pm-gold {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(245, 158, 11, 0.14));
+      border-color: rgba(217, 119, 6, 0.17);
+    }
+    @keyframes pmFloatBubbleUp {
+      0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+      15% { opacity: 0.62; }
+      85% { opacity: 0.46; }
+      100% { transform: translateY(-112vh) translateX(var(--pm-drift, 24px)) scale(1.08); opacity: 0; }
+    }
+
+    .pm-tap-ripple {
+      position: fixed; width: 20px; height: 20px;
+      margin-left: -10px; margin-top: -10px; border-radius: 50%;
+      border: 2px solid rgba(16, 185, 129, 0.52);
+      background: rgba(16, 185, 129, 0.12);
+      pointer-events: none; z-index: 9998;
+      animation: pmTapRipple 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pmTapRipple {
+      0% { transform: scale(0.4); opacity: 0.88; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+    .pm-tap-bubble {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 9998;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(16, 185, 129, 0.42));
+      border: 1px solid rgba(6, 95, 70, 0.25);
+      animation: pmTapBubble 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pmTapBubble {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 0.9; }
+      70% { opacity: 0.76; }
+      100% { transform: translate(var(--pm-bx, 0px), var(--pm-by, -34px)) scale(1.1); opacity: 0; }
+    }
+
+    .btn-login, .btn-install-login, .btn-top, .dnav-btn, .bnav-btn,
+    .qtool-btn, .sk-mode-btn, .btn-save-sk, .btn-save-ann, .btn-mini-tool,
+    .btn-frac, .btn-save-mass, .chip, .btn-card-input, .btn-card-rekap,
+    .btn-card-open, .btn-next-head, .btn-close-modal, .mtab-btn, .btn-jalur,
+    .btn-cancel-edit, .btn-save-sheet, .btn-row-act, .btn-tpl, .btn-pdf,
+    .btn-pdf-sem, .btn-wa, .btn-mark-done, .btn-next-foot, .pm-sound-btn,
+    .top-item, .perhatian-item {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.18s ease, background-color 0.18s ease,
+                  border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-login:not(:disabled):active, .btn-install-login:not(:disabled):active,
+    .btn-top:active, .dnav-btn:active, .bnav-btn:active, .qtool-btn:active,
+    .sk-mode-btn:active, .btn-save-sk:not(:disabled):active, .btn-save-ann:not(:disabled):active,
+    .btn-mini-tool:active, .btn-frac:active, .btn-save-mass:not(:disabled):active,
+    .chip:active, .btn-card-input:active, .btn-card-rekap:active, .btn-card-open:active,
+    .btn-next-head:active, .btn-close-modal:active, .mtab-btn:active,
+    .btn-jalur:not(:disabled):active, .btn-cancel-edit:active, .btn-save-sheet:not(:disabled):active,
+    .btn-row-act:active, .btn-tpl:active, .btn-pdf:active, .btn-pdf-sem:active,
+    .btn-wa:not(:disabled):active, .btn-mark-done:active, .btn-next-foot:active,
+    .pm-sound-btn:active, .top-item:active, .perhatian-item:active {
+      transform: scale(0.94) !important;
+    }
+    .btn-eye:active { transform: translateY(-50%) scale(0.9) !important; }
+
+    .bnav-btn.active i {
+      animation: pmIconBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pmIconBounce {
+      0% { transform: scale(0.72); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pmScreenPopIn {
+      0% { opacity: 0; transform: scale(0.97) translateY(10px); }
+      100% { opacity: 1; transform: none; }
+    }
+    @keyframes pmModalIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pmModalOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.92) translateY(10px); }
+    }
+    .main-view.active, .modal-pane.active {
+      animation: pmScreenPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-backdrop.open .modal-box {
+      animation: pmModalIn 0.3s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+    }
+    .swal2-container {
+      transition: backdrop-filter 0.22s ease, background-color 0.22s ease !important;
+    }
+    .swal2-container.swal2-backdrop-show {
+      background: rgba(15, 23, 42, 0.42) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+    }
+    .swal2-container.swal2-backdrop-hide {
+      background: rgba(15, 23, 42, 0) !important;
+      backdrop-filter: blur(0px) !important;
+      -webkit-backdrop-filter: blur(0px) !important;
+    }
+    .swal2-popup {
+      border-radius: 22px !important;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24) !important;
+    }
+    .swal2-show { animation: pmModalIn 0.3s cubic-bezier(0.34, 1.45, 0.64, 1) both !important; }
+    .swal2-hide { animation: pmModalOut 0.18s cubic-bezier(0.4, 0, 1, 1) both !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pm-bg-bubbles, .pm-tap-ripple, .pm-tap-bubble { display: none !important; }
+    }
+    @media print {
+      .pm-bg-bubbles, .pm-tap-ripple, .pm-tap-bubble, .pm-sound-btn { display: none !important; }
+    }
   </style>
-</head>
+  </head>
 <body>
 
   <!-- 1. GERBANG PIN PEMBINA / PENGURUS -->
   <div id="login-screen">
     <div class="login-box">
+      <button type="button" class="pm-sound-btn pm-sound-login-btn" onclick="toggleEfekSuaraPembina(event)" title="Matikan Efek Suara" aria-label="Aktifkan atau matikan efek suara"><i class="fa-solid fa-volume-high"></i></button>
       <div class="login-logo-ring">
         <img src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FnMDt94mt%2FDesain-tanpa-judul-20260206-213429-0000.png&w=180&h=180&fit=cover&output=webp" alt="Logo MA09" class="login-logo" referrerpolicy="no-referrer" onerror="fallbackLogo(this)">
       </div>
       <div class="login-badge"><i class="fa-solid fa-shield-halved"></i> Akses Pembina &amp; Pengurus</div>
       <h1>Kamar Maqomin Amin 09</h1>
-      <p>Hafalan Riil &bull; Rekap Setoran &bull; Rapor PDF &amp; WA (v4.0)</p>
+      <p>Hafalan Riil &bull; Rekap Setoran &bull; Rapor PDF &amp; WA (v4.1)</p>
 
       <div class="pin-wrap">
         <input type="password" id="inputPin" autocomplete="off" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter'){ event.preventDefault(); masukPembina(); }">
@@ -470,6 +613,7 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <button type="button" class="btn-top pm-sound-btn pm-sound-top" onclick="toggleEfekSuaraPembina(event)" title="Matikan Efek Suara" aria-label="Aktifkan atau matikan efek suara"><i class="fa-solid fa-volume-high"></i></button>
           <button type="button" id="btnInstallTop" class="btn-top btn-top-install" onclick="pasangAplikasiPembina()"><i class="fa-solid fa-download"></i> Pasang</button>
           <a href="./index.html" target="_blank" class="btn-top"><i class="fa-solid fa-globe"></i> Portal Wali</a>
           <button type="button" class="btn-top" onclick="konfirmasiMuatUlang()"><i class="fa-solid fa-rotate"></i> Segarkan</button>
@@ -859,7 +1003,6 @@
           <div id="isiRiwayatHafModal"></div>
         </div>
       </div>
-
       <!-- TAB 3: INPUT SATUAN REKAPAN SETORAN MINGGUAN -->
       <div id="pane-rekap" class="modal-pane">
         <div class="form-hint amber"><i class="fa-solid fa-calendar-week"></i> Tersimpan di tab <b>Rekap Setoran</b>. Target otomatis <b>Hari Efektif - 1</b> (&lt;3 hari cukup catat jumlah setoran). Keterangan hanya untuk <b>sakit/izin</b>.</div>
@@ -1266,7 +1409,7 @@
     }
     function isIosDevice() { return /iPad|iPhone|iPod/.test(navigator.userAgent || "") && !window.MSStream; }
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function() {}); });
+      window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").then(function(reg) { if (reg && typeof reg.update === "function") reg.update(); }).catch(function() {}); });
     }
     function sembunyikanTombolInstall() {
       var b1 = document.getElementById("btnInstallLogin"), b2 = document.getElementById("btnInstallTop");
@@ -1297,14 +1440,25 @@
     // HELPER API, TANGGAL & PEMBERSIH TEKS PDF
     // =========================================================================
     function apiPost(payload) {
-      return fetch(API_URL, {
+      var opts = {
         method: "POST",
         redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
-      }).then(function(res) {
+      };
+      var ctrl = null, timerId = null;
+      if (typeof AbortController !== "undefined") {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timerId = setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 25000);
+      }
+      return fetch(API_URL, opts).then(function(res) {
+        if (timerId) clearTimeout(timerId);
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
+      }).catch(function(err) {
+        if (timerId) clearTimeout(timerId);
+        throw err;
       });
     }
 
@@ -1387,7 +1541,6 @@
         muatDataDariServer(pinAktif);
       }
     }
-
     function konfirmasiKeluarPembina() {
       var n = hitungTotalBelumDisimpan();
       var pesan = n > 0
@@ -1465,6 +1618,8 @@
       avatarResolvedCache = Object.create(null); avatarInFlight = Object.create(null); avatarTaskQueue = [];
       document.getElementById("inputPin").value = "";
       document.body.classList.remove("dash-active", "role-pengurus");
+      tutupModal();
+      if (sebaranChartInstance) { sebaranChartInstance.destroy(); sebaranChartInstance = null; }
       document.getElementById("dashboard-screen").style.display = "none";
       document.getElementById("login-screen").style.display = "flex";
     }
@@ -1931,7 +2086,6 @@
 
       if (viewAktif === "beranda") setTimeout(renderGrafikSebaran, 50);
     }
-
     function renderGrafikSebaran() {
       if (sebaranChartInstance) { sebaranChartInstance.destroy(); sebaranChartInstance = null; }
       var canvas = document.getElementById("sebaranJuzCanvas");
@@ -2312,7 +2466,6 @@
         });
       });
     }
-
     // =========================================================================
     // VIEW 4: DAFTAR SANTRI, FILTER & SINKRONISASI PROGRES WA
     // =========================================================================
@@ -2767,7 +2920,6 @@
       editHafRowNumber = null; editPlgRowNumber = null;
       if (modalChartInstance) { modalChartInstance.destroy(); modalChartInstance = null; }
     }
-
     function simpanHafalanSatuan() {
       if (!santriAktif) return;
       var tgl = document.getElementById("inHafTanggal").value;
@@ -3176,7 +3328,6 @@
       doc.save(fileName);
       Swal.fire({ icon: 'success', title: 'Rapor Mingguan Diunduh!', text: 'File "' + fileName + '" siap dilampirkan di WA.', timer: 1700, showConfirmButton: false });
     }
-
     // =========================================================================
     // GENERATOR PDF 2: RAPOR AKHIR SEMESTER / KELULUSAN KAMAR (1 LEMBAR A4)
     // =========================================================================
@@ -3380,6 +3531,256 @@
 
       window.open("https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan), "_blank", "noopener,noreferrer");
     }
+
+    // =========================================================================
+    // MESIN EFEK GELEMBUNG & SUARA INTERAKTIF (DASBOR PEMBINA v4.1 - TERISOLASI)
+    // =========================================================================
+    (function() {
+      var SOUND_KEY = "ma09_pembina_sound_v4";
+      var soundEnabled = true;
+      var audioCtx = null;
+      var hasInteracted = false;
+      var lastHoverTime = 0;
+      var lastSuccessTime = 0;
+
+      try {
+        soundEnabled = localStorage.getItem(SOUND_KEY) !== "off";
+      } catch (e) {}
+
+      function isReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function getAudioCtx() {
+        if (!hasInteracted) return null;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freqStart, freqEnd, duration, vol, delay, type) {
+        if (!soundEnabled || !hasInteracted) return;
+        var ctx = getAudioCtx();
+        if (!ctx) return;
+
+        function startOsc() {
+          try {
+            var now = ctx.currentTime + (delay || 0);
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freqStart, now);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (e) {}
+        }
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(startOsc).catch(function() {});
+        } else {
+          startOsc();
+        }
+      }
+
+      function playSound(kind) {
+        if (!soundEnabled || !hasInteracted) return;
+        if (kind === "hover") {
+          if (!audioCtx || audioCtx.state !== "running") return;
+          playTone(540, 820, 0.05, 0.028, 0, "sine");
+        } else if (kind === "tap") {
+          playTone(340, 740, 0.08, 0.075, 0, "sine");
+          playTone(760, 980, 0.04, 0.025, 0.038, "triangle");
+        } else if (kind === "success") {
+          var nowMs = Date.now();
+          if (nowMs - lastSuccessTime < 350) return;
+          lastSuccessTime = nowMs;
+          playTone(523.25, 587.33, 0.11, 0.072, 0, "sine");
+          playTone(659.25, 783.99, 0.15, 0.078, 0.09, "sine");
+        } else if (kind === "close") {
+          playTone(520, 270, 0.082, 0.058, 0, "sine");
+        }
+      }
+
+      function spawnBubbles(x, y) {
+        if (isReducedMotion()) return;
+        if (typeof x !== "number" || typeof y !== "number" || (x === 0 && y === 0)) return;
+
+        var rip = document.createElement("span");
+        rip.className = "pm-tap-ripple";
+        rip.setAttribute("aria-hidden", "true");
+        rip.style.left = x + "px";
+        rip.style.top = y + "px";
+        document.body.appendChild(rip);
+        setTimeout(function() {
+          if (rip && rip.parentNode) rip.parentNode.removeChild(rip);
+        }, 500);
+
+        var count = window.innerWidth < 768 ? 4 : 5;
+        for (var i = 0; i < count; i++) {
+          var b = document.createElement("span");
+          b.className = "pm-tap-bubble";
+          b.setAttribute("aria-hidden", "true");
+          var sz = 6 + Math.floor(Math.random() * 7);
+          var bx = Math.round((Math.random() - 0.5) * 60);
+          var by = -Math.round(16 + Math.random() * 38);
+          b.style.width = sz + "px";
+          b.style.height = sz + "px";
+          b.style.left = (x - sz / 2) + "px";
+          b.style.top = (y - sz / 2) + "px";
+          b.style.setProperty("--pm-bx", bx + "px");
+          b.style.setProperty("--pm-by", by + "px");
+          document.body.appendChild(b);
+          (function(el) {
+            setTimeout(function() {
+              if (el && el.parentNode) el.parentNode.removeChild(el);
+            }, 620);
+          })(b);
+        }
+      }
+
+      function initBgBubbles() {
+        if (isReducedMotion() || document.querySelector(".pm-bg-bubbles")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "pm-bg-bubbles";
+        wrap.setAttribute("aria-hidden", "true");
+        var jumlah = window.innerWidth < 768 ? 5 : 10;
+        for (var i = 0; i < jumlah; i++) {
+          var b = document.createElement("span");
+          b.className = "pm-bg-bubble" + (i % 3 === 0 ? " pm-gold" : "");
+          var sz = 14 + Math.floor(Math.random() * 30);
+          b.style.width = sz + "px";
+          b.style.height = sz + "px";
+          b.style.left = Math.floor(Math.random() * 94) + "%";
+          b.style.animationDuration = (12 + Math.random() * 12).toFixed(1) + "s";
+          b.style.animationDelay = (-Math.random() * 16).toFixed(1) + "s";
+          b.style.setProperty("--pm-drift", Math.round((Math.random() - 0.5) * 52) + "px");
+          wrap.appendChild(b);
+        }
+        document.body.insertBefore(wrap, document.body.firstChild);
+      }
+
+      function sinkronTombolSuaraPembina() {
+        var btns = document.querySelectorAll(".pm-sound-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("is-muted", !soundEnabled);
+          btns[i].innerHTML = soundEnabled
+            ? '<i class="fa-solid fa-volume-high"></i>'
+            : '<i class="fa-solid fa-volume-xmark"></i>';
+          btns[i].title = soundEnabled ? "Matikan Efek Suara Dasbor" : "Aktifkan Efek Suara Dasbor";
+        }
+      }
+
+      window.toggleEfekSuaraPembina = function(ev) {
+        if (ev) ev.stopPropagation();
+        hasInteracted = true;
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off"); } catch (e) {}
+        sinkronTombolSuaraPembina();
+        if (soundEnabled) {
+          if (ev && typeof ev.clientX === "number" && typeof ev.clientY === "number") {
+            spawnBubbles(ev.clientX, ev.clientY);
+          }
+          playSound("tap");
+        }
+      };
+
+      function initObservers() {
+        if (typeof MutationObserver === "undefined" || !document.body) return;
+
+        var swalObs = new MutationObserver(function(mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var nodes = mutations[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n && n.nodeType === 1 && n.classList && n.classList.contains("swal2-container")) {
+                var okIcon = n.querySelector(".swal2-icon.swal2-success");
+                if (okIcon && window.getComputedStyle(okIcon).display !== "none") {
+                  playSound("success");
+                }
+              }
+            }
+          }
+        });
+        swalObs.observe(document.body, { childList: true });
+
+        var dashEl = document.getElementById("dashboard-screen");
+        if (dashEl) {
+          var prevVisible = dashEl.style.display === "block";
+          var dashObs = new MutationObserver(function() {
+            var nowVisible = dashEl.style.display === "block";
+            if (!prevVisible && nowVisible) playSound("success");
+            else if (prevVisible && !nowVisible) playSound("close");
+            prevVisible = nowVisible;
+          });
+          dashObs.observe(dashEl, { attributes: true, attributeFilter: ["style"] });
+        }
+      }
+
+      var INTERACTIVE_SEL = "button, a.btn-top, .top-item, .perhatian-item";
+
+      function isCloseTrigger(el) {
+        if (!el) return false;
+        return el.classList.contains("btn-close-modal") ||
+               el.classList.contains("btn-top-logout") ||
+               el.classList.contains("btn-cancel-edit") ||
+               el.classList.contains("swal2-cancel") ||
+               el.classList.contains("swal2-close");
+      }
+
+      document.addEventListener("pointerdown", function(e) {
+        hasInteracted = true;
+        var target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+        if (!target || target.disabled || target.classList.contains("pm-sound-btn")) return;
+        spawnBubbles(e.clientX, e.clientY);
+        playSound(isCloseTrigger(target) ? "close" : "tap");
+      }, { passive: true });
+
+      document.addEventListener("keydown", function(e) {
+        hasInteracted = true;
+        if (e.key === "Escape") {
+          var modalEl = document.getElementById("modalRapor");
+          var swalOpen = !!(typeof Swal !== "undefined" && Swal.isVisible && Swal.isVisible());
+          if (modalEl && modalEl.classList.contains("open") && !swalOpen && typeof tutupModal === "function") {
+            playSound("close");
+            tutupModal();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerover", function(e) {
+        if (e.pointerType !== "mouse" || !hasInteracted || !soundEnabled) return;
+        var target = e.target && e.target.closest ? e.target.closest(".dnav-btn, .qtool-btn, .top-item, .perhatian-item, .btn-card-open") : null;
+        if (!target || target.disabled) return;
+        if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+        var now = Date.now();
+        if (now - lastHoverTime < 95) return;
+        lastHoverTime = now;
+        playSound("hover");
+      }, { passive: true });
+
+      function bootPembinaFx() {
+        initBgBubbles();
+        sinkronTombolSuaraPembina();
+        initObservers();
+      }
+
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", bootPembinaFx);
+      } else {
+        bootPembinaFx();
+      }
+    })();
   </script>
 </body>
 </html>
