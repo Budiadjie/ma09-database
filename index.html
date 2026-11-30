@@ -494,23 +494,33 @@
     }
     .dnav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(6,95,70,0.22); }
 
-    /* NAVIGASI BAWAH HP (UKURAN TETAP PX AGAR AMAN SAAT MODE A+ EKSTRA) */
+    /* NAVIGASI BAWAH HP (5 MENU UTAMA • UKURAN TETAP PX AGAR AMAN SAAT MODE A+ EKSTRA) */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
       width: 100%; max-width: 100vw;
       background: rgba(255, 255, 255, 0.98);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 6px 3px calc(8px + env(safe-area-inset-bottom));
       box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
     }
     .bnav-btn {
+      position: relative;
       border: none; background: transparent; color: #64748b;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; padding: 7px 2px; border-radius: 13px; cursor: pointer;
-      font-size: 11.5px; font-weight: 700; min-width: 0;
+      gap: 3px; padding: 7px 2px; border-radius: 13px; cursor: pointer;
+      font-size: 10.5px; font-weight: 700; min-width: 0;
     }
-    .bnav-btn i { font-size: 20px; }
+    .bnav-btn i { font-size: 18px; }
+    .bnav-btn .bnav-dot {
+      position: absolute; top: 2px; right: 10%;
+      background: #dc2626; color: white; font-size: 10px; font-weight: 800;
+      padding: 1px 5px; border-radius: 99px; display: none; line-height: 1.25;
+    }
+    .dnav-dot {
+      background: #dc2626; color: white; font-size: 0.7rem; font-weight: 800;
+      padding: 1px 7px; border-radius: 99px; display: none;
+    }
     .bnav-btn span {
       display: block; max-width: 100%;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1125,6 +1135,166 @@
       animation: popModalOut 0.18s cubic-bezier(0.4, 0, 1, 1) both !important;
     }
 
+
+    /* ============================================================
+       MODUL v5.1: TRANSPARANSI KAS, KEUANGAN PRIBADI & 6 KELOMPOK
+       ============================================================ */
+    .pub-kpi-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .pub-kpi-card {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 3px;
+    }
+    .pub-kpi-card.k-saldo { background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%); border-color: #6ee7b7; }
+    .pub-kpi-card.k-masuk { background: #f0fdf4; border-color: #bbf7d0; }
+    .pub-kpi-card.k-keluar { background: #fff1f2; border-color: #fecdd3; }
+    .pub-kpi-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .pub-kpi-val { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.3px; }
+    .k-saldo .pub-kpi-val { color: #065f46; }
+    .k-masuk .pub-kpi-val { color: #15803d; }
+    .k-keluar .pub-kpi-val { color: #be123c; }
+    .pub-kpi-sub { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+    .pub-tx-list { display: flex; flex-direction: column; gap: 9px; }
+    .pub-tx-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid #10b981;
+      border-radius: 14px; padding: 0.82rem 0.95rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .pub-tx-card.is-out { border-left-color: #e11d48; background: #fffafa; }
+    .pub-tx-card.is-col { border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd; }
+    .pub-tx-title { font-size: 0.88rem; font-weight: 800; color: var(--text); line-height: 1.3; word-break: break-word; }
+    .pub-tx-meta { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .pub-tx-nom { font-size: 0.95rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+    .pub-tx-nom.in { color: #059669; }
+    .pub-tx-nom.out { color: #be123c; }
+
+    .tbl-keu-v5 th { background: linear-gradient(135deg, #065f46, #0d9488); color: white; }
+    .tbl-keu-v5 td { text-align: right; font-weight: 600; }
+    .tbl-keu-v5 td:first-child { text-align: left; font-weight: 800; color: var(--text); }
+    .tbl-keu-v5 tbody tr:nth-child(even) { background: #f8fafc; }
+
+    /* KARTU SETORAN HARIAN 6 KELOMPOK (DI TAB HAFALAN) */
+    .setoran-kel-card {
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+      border: 1.5px solid #c7d2fe;
+    }
+    .sk6-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .sk6-head h3 { margin: 0; font-size: 0.98rem; font-weight: 800; color: #312e81; display: flex; align-items: center; gap: 7px; }
+    .sk6-meta-row {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px;
+    }
+    .sk6-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: white; border: 1px solid #c7d2fe; color: #3730a3;
+      padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800;
+    }
+    .sk6-stat-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    .sk6-stat {
+      background: white; border: 1px solid #e0e7ff; border-radius: 13px;
+      padding: 0.7rem 0.5rem; text-align: center;
+    }
+    .sk6-stat span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .sk6-stat b { display: block; font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+
+    /* TAB KEUANGAN PRIBADI SANTRI (LOGIN NIS) */
+    .keu-hero-pribadi {
+      border: none; color: white; margin-bottom: 14px;
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      box-shadow: 0 10px 24px rgba(6, 95, 70, 0.24);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .keu-hero-pribadi.has-due {
+      background: linear-gradient(135deg, #9f1239 0%, #be123c 60%, #e11d48 100%);
+      box-shadow: 0 10px 24px rgba(190, 18, 60, 0.26);
+    }
+    .khp-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.92; }
+    .khp-val { font-size: 1.85rem; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .khp-sub { font-size: 0.84rem; font-weight: 600; opacity: 0.94; line-height: 1.45; }
+    .khp-wa-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.95); color: #065f46;
+      padding: 0.75rem 1.1rem; border-radius: 13px; font-size: 0.86rem; font-weight: 800;
+      text-decoration: none; align-self: flex-start;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .keu-hero-pribadi.has-due .khp-wa-btn { color: #be123c; }
+
+    .tgh-wali-list { display: flex; flex-direction: column; gap: 9px; }
+    .tgh-wali-item {
+      background: #fff8f9; border: 1.5px solid #fecdd3; border-left: 4px solid #e11d48;
+      border-radius: 15px; padding: 0.88rem 0.98rem;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tgh-wali-item.is-lunas {
+      background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a;
+    }
+    .twi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .twi-title { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .twi-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .twi-nom-wrap { text-align: right; flex-shrink: 0; }
+    .twi-nom { font-size: 1.02rem; font-weight: 800; color: #be123c; }
+    .tgh-wali-item.is-lunas .twi-nom { color: #15803d; }
+    .twi-old { display: block; font-size: 0.74rem; color: #94a3b8; text-decoration: line-through; font-weight: 700; }
+    .twi-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .twi-pill {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+      background: #f1f5f9; color: #334155;
+    }
+    .twi-pill.p-warn { background: #be123c; color: white; }
+    .twi-pill.p-laundry { background: #fef3c7; color: #92400e; }
+    .twi-pill.p-alpha { background: #ffe4e6; color: #be123c; }
+    .twi-pill.p-ok { background: #dcfce7; color: #166534; }
+
+    .iuran-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    }
+    html.font-xl .iuran-grid { grid-template-columns: minmax(0, 1fr); }
+    .iur-tile {
+      border-radius: 15px; padding: 0.8rem 0.85rem;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+    }
+    .iur-tile.st-lunas { background: #f0fdf4; border-color: #86efac; }
+    .iur-tile.st-late { background: #fff1f2; border-color: #fda4af; border-left: 4px solid #e11d48; }
+    .iur-tile.st-now { background: #eff6ff; border-color: #93c5fd; }
+    .iur-tile.st-future { background: #f8fafc; border-style: dashed; opacity: 0.82; }
+    .iur-t-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .iur-t-name { font-size: 0.88rem; font-weight: 800; color: var(--text); }
+    .iur-t-badge {
+      font-size: 0.67rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+    }
+    .st-lunas .iur-t-badge { background: #dcfce7; color: #166534; }
+    .st-late .iur-t-badge { background: #be123c; color: white; }
+    .st-now .iur-t-badge { background: #dbeafe; color: #1d4ed8; }
+    .st-future .iur-t-badge { background: #e2e8f0; color: #475569; }
+    .iur-t-nom { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .st-lunas .iur-t-nom { color: #065f46; }
+    .st-late .iur-t-nom { color: #be123c; }
+    .iur-t-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
+
+    .keu-rule-note {
+      margin-top: 12px; padding: 0.72rem 0.9rem; border-radius: 13px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+    }
+
+    @media (min-width: 768px) {
+      .pub-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .iuran-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      html.font-xl .iuran-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 920px) {
+      .iuran-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .bg-bubbles, .tap-ripple, .tap-bubble { display: none !important; }
     }
@@ -1219,7 +1389,7 @@
       <!-- KOTAK INPUT NIS WALI SANTRI -->
       <section class="bento-login">
         <h2><i class="fa-solid fa-book-quran"></i> Portal Perkembangan Santri</h2>
-        <p class="sub">Masukkan <b>NIS Santri</b> untuk memantau hafalan riil, rekapan setoran mingguan, biodata &amp; kedisiplinan.</p>
+        <p class="sub">Masukkan <b>NIS Santri</b> untuk memantau hafalan riil, setoran, keuangan pribadi, biodata &amp; kedisiplinan.</p>
 
         <input type="text" id="inputNis" class="nis-input-box" inputmode="numeric" autocomplete="off" placeholder="Ketik NIS Santri di sini..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); cariDataSantri(); }">
         <button type="button" id="btnCariNis" class="btn-primary-full" onclick="cariDataSantri()">
@@ -1242,7 +1412,7 @@
           <div class="pub-tile-ico ico-keu"><i class="fa-solid fa-wallet"></i></div>
           <div>
             <strong>Keuangan Kamar</strong>
-            <span>Laporan kas &amp; iuran bulanan</span>
+            <span>Transparansi kas &amp; rekap bulanan</span>
           </div>
         </button>
         <button type="button" class="pub-tile" onclick="bukaModePublik('inventaris')">
@@ -1286,26 +1456,54 @@
       <i class="fa-solid fa-arrow-left"></i> Kembali ke Halaman Depan
     </button>
 
-    <!-- KEUANGAN KAMAR -->
+    <!-- KEUANGAN KAMAR (v5.1 TRANSPARAN & AMAN PRIVASI) -->
     <section id="pubKeuanganSection" class="bento-card" style="display:none;">
-      <h2 class="sec-title"><i class="fa-solid fa-wallet" style="color:#059669;"></i> Transparansi Keuangan Kamar</h2>
-
-      <div class="sub-pill-tabs">
-        <button type="button" id="btnKeuKas" class="sub-pill-btn active" onclick="pilihTabKeuangan('kas')">
-          <i class="fa-solid fa-money-bill-transfer"></i> Laporan Kas
-        </button>
-        <button type="button" id="btnKeuIuran" class="sub-pill-btn" onclick="pilihTabKeuangan('iuran')">
-          <i class="fa-solid fa-list-check"></i> Status Iuran
+      <div class="sec-head-row" style="margin-bottom:0.9rem;">
+        <h2 class="sec-title"><i class="fa-solid fa-wallet" style="color:#059669;"></i> Transparansi Keuangan Kamar</h2>
+        <button type="button" class="btn-view-toggle" onclick="muatKeuanganPublikV5(true)">
+          <i class="fa-solid fa-rotate"></i> Segarkan
         </button>
       </div>
 
-      <div class="month-filter" id="keuMonthFilterWrap">
-        <label for="selectBulanKeu"><i class="fa-regular fa-calendar"></i> Pilih Bulan Laporan:</label>
+      <div class="pub-kpi-grid" id="pubKeuKpiGrid">
+        <div class="pub-kpi-card k-saldo">
+          <span class="pub-kpi-lbl">Saldo Kas Kamar</span>
+          <strong class="pub-kpi-val" id="pubKeuSaldo">Rp0</strong>
+          <span class="pub-kpi-sub">Saldo berjalan real-time</span>
+        </div>
+        <div class="pub-kpi-card k-masuk">
+          <span class="pub-kpi-lbl">Total Pemasukan</span>
+          <strong class="pub-kpi-val" id="pubKeuMasuk">Rp0</strong>
+          <span class="pub-kpi-sub">Saldo awal, iuran &amp; denda</span>
+        </div>
+        <div class="pub-kpi-card k-keluar">
+          <span class="pub-kpi-lbl">Total Pengeluaran</span>
+          <strong class="pub-kpi-val" id="pubKeuKeluar">Rp0</strong>
+          <span class="pub-kpi-sub">Operasional &amp; kegiatan kamar</span>
+        </div>
+      </div>
+
+      <div class="sub-pill-tabs">
+        <button type="button" id="btnKeuKas" class="sub-pill-btn active" onclick="pilihTabKeuangan('rekap')">
+          <i class="fa-solid fa-table-list"></i> Rekap Bulanan
+        </button>
+        <button type="button" id="btnKeuIuran" class="sub-pill-btn" onclick="pilihTabKeuangan('rincian')">
+          <i class="fa-solid fa-receipt"></i> Rincian Transaksi
+        </button>
+      </div>
+
+      <div class="month-filter" id="keuMonthFilterWrap" style="display:none;">
+        <label for="selectBulanKeu"><i class="fa-regular fa-calendar"></i> Pilih Bulan Transaksi:</label>
         <select id="selectBulanKeu" onchange="renderTampilanKeuangan()"></select>
       </div>
 
-      <div class="swipe-tip"><i class="fa-solid fa-arrows-left-right"></i> Geser tabel ke kiri/kanan untuk melihat seluruh kolom</div>
-      <div class="table-wrap" id="keuTableContainer"></div>
+      <div class="swipe-tip" id="pubKeuSwipeTip"><i class="fa-solid fa-arrows-left-right"></i> Geser tabel ke kiri/kanan untuk melihat seluruh kolom</div>
+      <div id="keuTableContainer"></div>
+
+      <div class="privacy-note" style="margin-top:14px;">
+        <i class="fa-solid fa-shield-halved" style="color:#065f46; margin-right:4px;"></i>
+        Demi menjaga privasi keluarga, pemasukan iuran &amp; pelunasan denda ditampilkan secara <b>kolektif</b> tanpa mencantumkan nama santri. Untuk melihat rincian iuran dan tagihan putra masing-masing, silakan masuk menggunakan <b>NIS Santri</b> di halaman depan.
+      </div>
     </section>
 
     <!-- INVENTARIS KAMAR -->
@@ -1355,10 +1553,13 @@
     </header>
 
     <main class="app-container">
-      <!-- NAVIGASI DESKTOP (4 TAB) -->
+      <!-- NAVIGASI DESKTOP (5 TAB) -->
       <nav class="desktop-nav" aria-label="Menu utama santri">
         <button type="button" class="dnav-btn active" data-pane="hafalan" onclick="pindahTabSantri('hafalan')">
           <i class="fa-solid fa-book-quran"></i> Hafalan
+        </button>
+        <button type="button" class="dnav-btn" data-pane="keuangan" onclick="pindahTabSantri('keuangan')">
+          <i class="fa-solid fa-wallet"></i> Keuangan <span class="dnav-dot" id="deskKeuDot">0</span>
         </button>
         <button type="button" class="dnav-btn" data-pane="biodata" onclick="pindahTabSantri('biodata')">
           <i class="fa-solid fa-id-card"></i> Biodata
@@ -1599,6 +1800,24 @@
           <div id="rkKetStrip" class="rk-ket-strip"></div>
         </div>
 
+        <!-- KARTU SETORAN HARIAN KAMAR (ROTASI 6 KELOMPOK) -->
+        <div class="bento-card setoran-kel-card" id="boxSetoranKamar6">
+          <div class="sk6-head">
+            <h3><i class="fa-solid fa-people-group"></i> Setoran Kamar (6 Kelompok)</h3>
+            <span class="rk-status-pill" id="sk6EvalPill">AMAN</span>
+          </div>
+          <div class="sk6-meta-row">
+            <span class="sk6-chip"><i class="fa-solid fa-layer-group"></i> <span id="sk6KelompokTxt">Kelompok -</span></span>
+            <span class="sk6-chip"><i class="fa-solid fa-user-tie"></i> <span id="sk6BadalTxt">-</span></span>
+            <span class="sk6-chip"><i class="fa-regular fa-calendar"></i> Bulan <span id="sk6BulanTxt">-</span></span>
+          </div>
+          <div class="sk6-stat-grid">
+            <div class="sk6-stat"><span>Hadir Setor</span><b id="sk6SetorVal" style="color:#059669;">0</b></div>
+            <div class="sk6-stat"><span>Sakit / Izin</span><b id="sk6SiVal" style="color:#b45309;">0</b></div>
+            <div class="sk6-stat"><span>Alpha</span><b id="sk6AlphaVal" style="color:#be123c;">0</b></div>
+          </div>
+        </div>
+
         <!-- RIWAYAT REKAP SETORAN MINGGUAN (KARTU / TABEL) -->
         <div class="bento-card history-view-box" id="boxRiwayatRekap">
           <div class="sec-head-row">
@@ -1630,6 +1849,41 @@
               </table>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           TAB KEUANGAN PRIBADI SANTRI (IURAN, DENDA BERLIPAT & RIWAYAT)
+           ======================================================== -->
+      <section id="pane-keuangan" class="app-pane">
+        <div id="keuHeroPribadi" class="bento-card keu-hero-pribadi">
+          <div>
+            <div class="khp-kicker"><i class="fa-solid fa-wallet"></i> Status Tanggungan &amp; Denda Ananda</div>
+            <div class="khp-val" id="khpTotalVal">Rp0</div>
+            <div class="khp-sub" id="khpSubText">Alhamdulillah, tidak ada tanggungan atau denda yang belum lunas.</div>
+          </div>
+          <a id="btnWaKeuPribadi" href="https://wa.me/6285706244701" target="_blank" rel="noopener noreferrer" class="khp-wa-btn">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> Konfirmasi / Tanya Pembina
+          </a>
+        </div>
+
+        <div class="bento-card" id="boxTghAktifWali" style="margin-bottom:14px; display:none;">
+          <h3 class="sec-title"><i class="fa-solid fa-bell" style="color:#be123c;"></i> Tagihan &amp; Denda Belum Lunas</h3>
+          <div class="tgh-wali-list" id="listTghAktifWali"></div>
+        </div>
+
+        <div class="bento-card" style="margin-bottom:14px;">
+          <h3 class="sec-title"><i class="fa-solid fa-list-check" style="color:#065f46;"></i> Status Iuran Kamar (2026 / 2027)</h3>
+          <div class="iuran-grid" id="gridIuranWali"></div>
+          <div class="keu-rule-note">
+            <i class="fa-solid fa-circle-info" style="margin-right:4px;"></i>
+            <b>Ketentuan Kamar MA 09:</b> Iuran Bulanan sebesar <b>Rp20.000/bulan</b> (otomatis berlipat 2x bila melewati tanggal 1 bulan berikutnya). Iuran Semester tetap <b>Rp30.000</b>. Denda Laundry sebesar <b>Rp2.000</b> (berlipat 2x setiap 7 hari belum dilunasi).
+          </div>
+        </div>
+
+        <div class="bento-card" id="boxTghLunasWali" style="display:none;">
+          <h3 class="sec-title"><i class="fa-solid fa-circle-check" style="color:#15803d;"></i> Riwayat Pelunasan Tagihan / Denda</h3>
+          <div class="tgh-wali-list" id="listTghLunasWali"></div>
         </div>
       </section>
 
@@ -1748,10 +2002,13 @@
       </div>
     </main>
 
-    <!-- NAVIGASI BAWAH HP (4 MENU UTAMA) -->
+    <!-- NAVIGASI BAWAH HP (5 MENU UTAMA) -->
     <nav class="bottom-nav" aria-label="Navigasi bawah santri">
       <button type="button" class="bnav-btn active" data-pane="hafalan" onclick="pindahTabSantri('hafalan')">
         <i class="fa-solid fa-book-quran"></i><span>Hafalan</span>
+      </button>
+      <button type="button" class="bnav-btn" data-pane="keuangan" onclick="pindahTabSantri('keuangan')">
+        <i class="fa-solid fa-wallet"></i><span>Keuangan</span><span class="bnav-dot" id="mobKeuDot">0</span>
       </button>
       <button type="button" class="bnav-btn" data-pane="biodata" onclick="pindahTabSantri('biodata')">
         <i class="fa-solid fa-id-card"></i><span>Biodata</span>
@@ -1766,12 +2023,12 @@
   </div>
   <script>
     // =========================================================================
-    // KONFIGURASI API, KONSTANTA & PENYIMPANAN LOKAL (PORTAL WALI v4.2 FINAL)
+    // KONFIGURASI API, KONSTANTA & PENYIMPANAN LOKAL (PORTAL WALI v5.1 FINAL)
     // =========================================================================
     var API_URL = "https://script.google.com/macros/s/AKfycbwkimilgQq9LSHB_76eTzzjItmk-Jc_jOC8BMi6HlL7_LP-oFcop5CIBk8WilwSZygk/exec";
     var WA_PEMBINA_NO = "6285706244701";
     var TOTAL_HALAMAN_QURAN = 604;
-    var FETCH_TIMEOUT_MS = 18000;
+    var FETCH_TIMEOUT_MS = 35000;
 
     var KEY_RECENT_NIS = "ma09_wali_recent_nis_v4";
     var KEY_FONT_LVL = "ma09_wali_font_lvl_v4";
@@ -1792,10 +2049,8 @@
     var activeAbortCtrl = null;
     var cancelTimerId = null;
 
-    var tabKeuanganAktif = "kas";
-    var cacheKeuGlobal = null;
-    var cacheDaftarBulan = null;
-    var cacheKeuBulanMap = {};
+    var tabKeuanganAktif = "rekap";
+    var cacheKeuPublikV5 = null;
     var cacheInventaris = null;
 
     var listHafTerbaru = [];
@@ -1813,6 +2068,14 @@
       return String(str).replace(/[&<>'"]/g, function(c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c] || c;
       });
+    }
+
+
+    function formatRupiah(n) {
+      var num = Math.round(Number(n) || 0);
+      var neg = num < 0 ? "-" : "";
+      var absStr = String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return neg + "Rp" + absStr;
     }
 
     function fallbackLogo(el) {
@@ -1931,9 +2194,17 @@
       }
 
       return fetch(url, opts).then(function(res) {
-        if (timerId) clearTimeout(timerId);
         if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
+        return res.text();
+      }).then(function(rawText) {
+        if (timerId) clearTimeout(timerId);
+        var trimmed = String(rawText || "").trim();
+        if (!trimmed) throw new Error("Respons server kosong");
+        try {
+          return JSON.parse(trimmed);
+        } catch (parseErr) {
+          throw new Error("Respons server bukan JSON");
+        }
       }).catch(function(err) {
         if (timerId) clearTimeout(timerId);
         throw err;
@@ -2198,6 +2469,10 @@
       santriAktifData = null;
       nisAktif = "";
       fotoTerakhirUrl = "";
+      ["deskKeuDot", "mobKeuDot"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
       tampilkanLayar("home", false);
       renderRecentNis();
       if (!dariPopstate) playFxSound("close");
@@ -2403,6 +2678,10 @@
 
       // 9. Tab 4: Kedisiplinan & Pelanggaran (Urutan Terbaru di Atas)
       renderPelanggaran(data.pelanggaranHTML || "");
+
+      // 10. Kartu Setoran Harian 6 Kelompok & Tab Keuangan Pribadi (v5.1)
+      renderSetoranKamar6(data.setoranKamar || null);
+      renderKeuanganPribadi(data.keuanganPribadi || null, bio);
     }
     // =========================================================================
     // GRAFIK HAFALAN RIIL (CHART.JS)
@@ -2878,7 +3157,196 @@
     }
 
     // =========================================================================
-    // MODE PUBLIK: TRANSPARANSI KEUANGAN KAMAR & INVENTARIS KAMAR
+    // KARTU SETORAN HARIAN 6 KELOMPOK & TAB KEUANGAN PRIBADI SANTRI (v5.1)
+    // =========================================================================
+    function renderSetoranKamar6(sk6) {
+      var box = document.getElementById("boxSetoranKamar6");
+      if (!box) return;
+      if (!sk6) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      document.getElementById("sk6KelompokTxt").innerText = "Kelompok " + (sk6.kelompok || "-");
+      document.getElementById("sk6BadalTxt").innerText = sk6.badal || "-";
+      document.getElementById("sk6BulanTxt").innerText = sk6.bulan || "-";
+      document.getElementById("sk6SetorVal").innerText = sk6.setor || 0;
+      document.getElementById("sk6SiVal").innerText = sk6.sakitIzin || 0;
+      document.getElementById("sk6AlphaVal").innerText = sk6.alpha || 0;
+
+      var pill = document.getElementById("sk6EvalPill");
+      if (sk6.evaluasi === "KURANG") {
+        pill.className = "rk-status-pill";
+        pill.style.background = "#ffe4e6";
+        pill.style.color = "#be123c";
+        pill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> KURANG (' + (sk6.alpha || 0) + ' Alpha)';
+      } else {
+        pill.className = "rk-status-pill";
+        pill.style.background = "#dcfce7";
+        pill.style.color = "#166534";
+        pill.innerHTML = '<i class="fa-solid fa-circle-check"></i> AMAN';
+      }
+    }
+
+    function renderKeuanganPribadi(kp, bio) {
+      var hero = document.getElementById("keuHeroPribadi");
+      var totalValEl = document.getElementById("khpTotalVal");
+      var subTextEl = document.getElementById("khpSubText");
+      var btnWa = document.getElementById("btnWaKeuPribadi");
+      var boxAktif = document.getElementById("boxTghAktifWali");
+      var listAktifEl = document.getElementById("listTghAktifWali");
+      var gridIurEl = document.getElementById("gridIuranWali");
+      var boxLunas = document.getElementById("boxTghLunasWali");
+      var listLunasEl = document.getElementById("listTghLunasWali");
+
+      if (!kp) {
+        hero.classList.remove("has-due");
+        totalValEl.innerText = "Rp0";
+        subTextEl.innerText = "Data keuangan pribadi belum tersedia.";
+        boxAktif.style.display = "none";
+        boxLunas.style.display = "none";
+        gridIurEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:1rem; color:#64748b; font-weight:700;">Belum ada data iuran tercatat.</div>';
+        ["deskKeuDot", "mobKeuDot"].forEach(function(id) { var el = document.getElementById(id); if (el) el.style.display = "none"; });
+        return;
+      }
+
+      var totalAll = kp.totalTanggunganAktif || 0;
+      var totalDenda = kp.totalDendaAktif || 0;
+      var totalIurLate = kp.totalIuranTerlambat || 0;
+      var jmlAktif = kp.jumlahTagihanAktif || 0;
+      var tagihanAktif = Array.isArray(kp.tagihanAktif) ? kp.tagihanAktif : [];
+      var iurLateList = Array.isArray(kp.iuranTerlambatAktif) ? kp.iuranTerlambatAktif : [];
+      var riwayatLunas = Array.isArray(kp.riwayatLunas) ? kp.riwayatLunas : [];
+      var statusIuran = Array.isArray(kp.statusIuran) ? kp.statusIuran : [];
+
+      ["deskKeuDot", "mobKeuDot"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (jmlAktif > 0) { el.innerText = jmlAktif; el.style.display = "inline-block"; }
+        else { el.style.display = "none"; }
+      });
+
+      var namaSantri = (bio && bio.nama) ? bio.nama : "Santri";
+      var nisSantri = (bio && bio.nis) ? bio.nis : nisAktif;
+
+      if (totalAll > 0) {
+        hero.classList.add("has-due");
+        totalValEl.innerText = formatRupiah(totalAll);
+        var parts = [];
+        if (tagihanAktif.length > 0) parts.push(tagihanAktif.length + " tagihan/denda (" + formatRupiah(totalDenda) + ")");
+        if (iurLateList.length > 0) parts.push(iurLateList.length + " iuran lewat bulan (" + formatRupiah(totalIurLate) + ")");
+        subTextEl.innerText = "Terdiri dari " + parts.join(" + ") + ". Mohon segera diselesaikan agar tidak terus berlipat.";
+        var waTeks = "Assalamu'alaikum Ustaz, saya wali dari " + namaSantri + " (NIS " + nisSantri + "), ingin mengonfirmasi pembayaran tanggungan kamar sebesar " + formatRupiah(totalAll) + ".";
+        btnWa.href = "https://wa.me/" + WA_PEMBINA_NO + "?text=" + encodeURIComponent(waTeks);
+        btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> Konfirmasi Pembayaran via WA';
+      } else {
+        hero.classList.remove("has-due");
+        totalValEl.innerText = "Rp0 (Aman)";
+        subTextEl.innerText = "Alhamdulillah, tidak ada denda maupun tunggakan iuran bulan lalu yang belum lunas.";
+        var waTeksAman = "Assalamu'alaikum Ustaz, saya wali dari " + namaSantri + " (NIS " + nisSantri + "), ingin bertanya terkait iuran/keuangan kamar.";
+        btnWa.href = "https://wa.me/" + WA_PEMBINA_NO + "?text=" + encodeURIComponent(waTeksAman);
+        btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> Tanya Pembina via WA';
+      }
+
+      // 1. Tagihan & Denda Belum Lunas (Iuran Lewat Bulan + Denda Laundry/Alpha/Talangan)
+      var itemsHtml = "";
+      iurLateList.forEach(function(il) {
+        itemsHtml += '<div class="tgh-wali-item">' +
+          '<div class="twi-top">' +
+            '<div style="min-width:0; flex:1;">' +
+              '<div class="twi-title">Iuran Bulanan — ' + escapeHTML(il.periode) + '</div>' +
+              '<div class="twi-meta">Melewati tanggal 1 bulan berikutnya (' + il.bulanLewat + ' bulan)</div>' +
+            '</div>' +
+            '<div class="twi-nom-wrap"><span class="twi-old">' + formatRupiah(il.nominalDasar) + '</span><div class="twi-nom">' + formatRupiah(il.nominalSaatIni) + '</div></div>' +
+          '</div>' +
+          '<div class="twi-pills"><span class="twi-pill p-warn"><i class="fa-solid fa-bolt"></i> Terlambat ' + il.bulanLewat + ' bln • Otomatis ' + il.kelipatan + 'x</span></div>' +
+        '</div>';
+      });
+
+      tagihanAktif.forEach(function(t) {
+        var katLow = String(t.kategori || "").toLowerCase();
+        var katCls = katLow.indexOf("laundry") !== -1 ? "p-laundry" : (katLow.indexOf("alpha") !== -1 ? "p-alpha" : "");
+        var pills = '<span class="twi-pill ' + katCls + '">' + escapeHTML(t.kategori) + '</span>';
+        if (t.kelipatan7Hari) {
+          if (t.sudahBerlipat) {
+            pills += '<span class="twi-pill p-warn"><i class="fa-solid fa-bolt"></i> Berlipat (' + t.hariLewat + ' hr • Naik dlm ' + t.sisaHariKeLipat + ' hr)</span>';
+          } else {
+            pills += '<span class="twi-pill">Laundry 2x/7hr • Naik dlm ' + t.sisaHariKeLipat + ' hr</span>';
+          }
+        }
+        var oldNom = t.sudahBerlipat ? ('<span class="twi-old">' + formatRupiah(t.nominalDasar) + '</span>') : '';
+        itemsHtml += '<div class="tgh-wali-item">' +
+          '<div class="twi-top">' +
+            '<div style="min-width:0; flex:1;">' +
+              '<div class="twi-title">' + escapeHTML(t.keterangan || t.kategori) + '</div>' +
+              '<div class="twi-meta">Tanggal: ' + escapeHTML(t.tgl || "-") + '</div>' +
+            '</div>' +
+            '<div class="twi-nom-wrap">' + oldNom + '<div class="twi-nom">' + formatRupiah(t.nominalSaatIni) + '</div></div>' +
+          '</div>' +
+          '<div class="twi-pills">' + pills + '</div>' +
+        '</div>';
+      });
+
+      if (itemsHtml) {
+        boxAktif.style.display = "block";
+        listAktifEl.innerHTML = itemsHtml;
+      } else {
+        boxAktif.style.display = "none";
+      }
+
+      // 2. Grid Status Iuran 14 Periode (Semester 1, Juli..Des, Semester 2, Jan..Jun)
+      if (statusIuran.length === 0) {
+        gridIurEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:1rem; color:#64748b; font-weight:700;">Belum ada data iuran tercatat.</div>';
+      } else {
+        gridIurEl.innerHTML = statusIuran.map(function(it) {
+          var cls = "st-future", badge = "Mendatang", sub = it.isSemester ? "Iuran Semester" : "Belum jatuh tempo";
+          var nomHtml = formatRupiah(it.nominal);
+
+          if (it.lunas) {
+            cls = "st-lunas";
+            badge = "✓ Lunas";
+            sub = it.tglBayar ? ("Tgl " + escapeHTML(it.tglBayar)) : "Sudah dibayar";
+          } else if (it.isTerlambat) {
+            cls = "st-late";
+            badge = "Lewat (" + it.kelipatan + "x)";
+            nomHtml = '<span style="text-decoration:line-through; color:#94a3b8; font-size:0.75rem; margin-right:4px;">' + formatRupiah(it.nominalDasar) + '</span>' + formatRupiah(it.nominal);
+            sub = "Lewat " + it.bulanLewat + " bln";
+          } else if (it.isBulanBerjalan) {
+            cls = "st-now";
+            badge = it.isSemester ? "Aktif" : "Bulan Ini";
+            sub = it.isSemester ? "Tetap normal Rp30.000" : "Belum lunas";
+          }
+
+          return '<div class="iur-tile ' + cls + '">' +
+            '<div class="iur-t-top"><span class="iur-t-name">' + escapeHTML(it.periode) + '</span><span class="iur-t-badge">' + badge + '</span></div>' +
+            '<div class="iur-t-nom">' + nomHtml + '</div>' +
+            '<div class="iur-t-sub">' + sub + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // 3. Riwayat Pelunasan Tagihan / Denda
+      if (riwayatLunas.length > 0) {
+        boxLunas.style.display = "block";
+        listLunasEl.innerHTML = riwayatLunas.slice(0, 15).map(function(t) {
+          return '<div class="tgh-wali-item is-lunas">' +
+            '<div class="twi-top">' +
+              '<div style="min-width:0; flex:1;">' +
+                '<div class="twi-title">' + escapeHTML(t.keterangan || t.kategori) + '</div>' +
+                '<div class="twi-meta">Tagihan: ' + escapeHTML(t.tgl || "-") + ' &bull; Lunas: ' + escapeHTML(t.tglLunas || "-") + '</div>' +
+              '</div>' +
+              '<div class="twi-nom-wrap"><div class="twi-nom">' + formatRupiah(t.nominalSaatIni || t.nominalLunas) + '</div></div>' +
+            '</div>' +
+            '<div class="twi-pills"><span class="twi-pill p-ok"><i class="fa-solid fa-check"></i> Lunas</span><span class="twi-pill">' + escapeHTML(t.kategori) + '</span></div>' +
+          '</div>';
+        }).join("");
+      } else {
+        boxLunas.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // MODE PUBLIK: TRANSPARANSI KEUANGAN KAMAR (v5.1 AMAN PRIVASI) & INVENTARIS
     // =========================================================================
     function bukaModePublik(jenis) {
       tampilkanLayar("public", true);
@@ -2888,9 +3356,7 @@
       if (jenis === "keuangan") {
         secKeu.style.display = "block";
         secInv.style.display = "none";
-        document.getElementById("btnKeuKas").innerHTML = '<i class="fa-solid fa-table-list"></i> Rekap Keseluruhan';
-        document.getElementById("btnKeuIuran").innerHTML = '<i class="fa-solid fa-calendar-days"></i> Rincian Bulanan';
-        pilihTabKeuangan("kas");
+        muatKeuanganPublikV5(false);
       } else {
         secKeu.style.display = "none";
         secInv.style.display = "block";
@@ -2898,127 +3364,111 @@
       }
     }
 
-    function pilihTabKeuangan(tab) {
-      tabKeuanganAktif = tab;
-      document.getElementById("btnKeuKas").classList.toggle("active", tab === "kas");
-      document.getElementById("btnKeuIuran").classList.toggle("active", tab === "iuran");
-      var filterWrap = document.getElementById("keuMonthFilterWrap");
-
-      if (tab === "kas") {
-        filterWrap.style.display = "none";
-        muatKeuanganGlobal();
-      } else {
-        filterWrap.style.display = "flex";
-        muatDaftarBulanKeuangan();
-      }
-    }
-
-    function bangunTabelStyled(rows) {
-      if (!Array.isArray(rows) || rows.length === 0) {
-        return '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700;">Belum ada data laporan yang tersedia.</div>';
-      }
-      var html = '<table><tbody>';
-      for (var r = 0; r < rows.length; r++) {
-        html += '<tr>';
-        var row = rows[r];
-        for (var c = 0; c < row.length; c++) {
-          var cell = row[c];
-          if (!cell || cell.skip) continue;
-          var rs = cell.rs > 1 ? (' rowspan="' + cell.rs + '"') : '';
-          var cs = cell.cs > 1 ? (' colspan="' + cell.cs + '"') : '';
-          var bg = (cell.bg && cell.bg !== "#ffffff" && cell.bg !== "#fff") ? ('background-color:' + escapeHTML(cell.bg) + ';') : '';
-          var fc = cell.fc ? ('color:' + escapeHTML(cell.fc) + ';') : '';
-          var fw = cell.fw === "bold" ? 'font-weight:800;' : '';
-          var teksAman = escapeHTML(String(cell.v || "").replace(/<br\s*\/?>/gi, "\n")).replace(/\n/g, "<br>");
-          html += '<td' + rs + cs + ' style="' + bg + fc + fw + '">' + teksAman + '</td>';
-        }
-        html += '</tr>';
-      }
-      html += '</tbody></table>';
-      return html;
-    }
-
-    function muatKeuanganGlobal() {
-      var box = document.getElementById("keuTableContainer");
-      if (cacheKeuGlobal) {
-        box.innerHTML = bangunTabelStyled(cacheKeuGlobal);
+    function muatKeuanganPublikV5(paksaReload) {
+      if (cacheKeuPublikV5 && !paksaReload) {
+        terapkanDataKeuanganPublik();
         return;
       }
-      tampilkanLoading("Memuat Laporan Keuangan...", "Mengambil rekap kas & iuran kamar");
-      apiGet({ action: "keuanganGlobal" }, true).then(function(res) {
+      tampilkanLoading("Memuat Transparansi Kas...", "Mengambil rekap keuangan Kamar Maqomin Amin 09");
+      apiGet({ action: "keuanganPublikV5" }, true).then(function(res) {
         sembunyikanLoading();
-        if (!res || res.error) {
-          box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">' + escapeHTML((res && res.error) || "Gagal memuat laporan keuangan.") + '</div>';
+        if (!res || !res.ok) {
+          document.getElementById("keuTableContainer").innerHTML =
+            '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">' +
+            escapeHTML((res && res.error) || "Gagal memuat transparansi keuangan kamar.") + '</div>';
           return;
         }
-        cacheKeuGlobal = res.data || [];
-        box.innerHTML = bangunTabelStyled(cacheKeuGlobal);
+        cacheKeuPublikV5 = res;
+        terapkanDataKeuanganPublik();
       }).catch(function(err) {
         sembunyikanLoading();
         if (err && err.name === "AbortError") return;
-        box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">Koneksi terputus saat memuat keuangan kamar.</div>';
+        document.getElementById("keuTableContainer").innerHTML =
+          '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">Koneksi terputus saat memuat keuangan kamar. Silakan tekan Segarkan.</div>';
       });
     }
 
-    function muatDaftarBulanKeuangan() {
+    function terapkanDataKeuanganPublik() {
+      var d = cacheKeuPublikV5;
+      if (!d) return;
+      var rk = d.ringkasan || {};
+      document.getElementById("pubKeuSaldo").innerText = formatRupiah(rk.saldoSaatIni || 0);
+      document.getElementById("pubKeuMasuk").innerText = formatRupiah(rk.totalMasuk || 0);
+      document.getElementById("pubKeuKeluar").innerText = formatRupiah(rk.totalKeluar || 0);
+
       var sel = document.getElementById("selectBulanKeu");
-      var box = document.getElementById("keuTableContainer");
+      var listBln = Array.isArray(d.daftarBulan) ? d.daftarBulan : [];
+      var prevVal = sel.value;
+      sel.innerHTML = listBln.map(function(b) {
+        return '<option value="' + escapeHTML(b) + '">' + escapeHTML(b) + '</option>';
+      }).join("");
+      sel.value = (prevVal && listBln.indexOf(prevVal) !== -1) ? prevVal : (d.bulanDefault || listBln[0] || "November");
 
-      function isiDropdown(list) {
-        if (!Array.isArray(list) || list.length === 0) {
-          sel.innerHTML = '<option value="">Belum ada tab bulanan</option>';
-          box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700;">Belum ada rincian keuangan bulanan.</div>';
-          return;
-        }
-        sel.innerHTML = list.map(function(b) {
-          return '<option value="' + escapeHTML(b) + '">' + escapeHTML(b) + '</option>';
-        }).join("");
-        sel.value = list[list.length - 1];
-        renderTampilanKeuangan();
-      }
+      pilihTabKeuangan(tabKeuanganAktif || "rekap");
+    }
 
-      if (cacheDaftarBulan) {
-        isiDropdown(cacheDaftarBulan);
-        return;
-      }
-
-      tampilkanLoading("Memuat Daftar Bulan...", "Mengambil arsip laporan bulanan");
-      apiGet({ action: "daftarBulan" }, true).then(function(res) {
-        sembunyikanLoading();
-        cacheDaftarBulan = (res && Array.isArray(res.data)) ? res.data : [];
-        isiDropdown(cacheDaftarBulan);
-      }).catch(function(err) {
-        sembunyikanLoading();
-        if (err && err.name === "AbortError") return;
-        box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">Gagal memuat daftar bulan laporan.</div>';
-      });
+    function pilihTabKeuangan(tab) {
+      tabKeuanganAktif = (tab === "rincian") ? "rincian" : "rekap";
+      document.getElementById("btnKeuKas").classList.toggle("active", tabKeuanganAktif === "rekap");
+      document.getElementById("btnKeuIuran").classList.toggle("active", tabKeuanganAktif === "rincian");
+      document.getElementById("keuMonthFilterWrap").style.display = (tabKeuanganAktif === "rincian") ? "flex" : "none";
+      document.getElementById("pubKeuSwipeTip").style.display = (tabKeuanganAktif === "rekap") ? "flex" : "none";
+      renderTampilanKeuangan();
     }
 
     function renderTampilanKeuangan() {
-      if (tabKeuanganAktif !== "iuran") return;
-      var bulan = document.getElementById("selectBulanKeu").value;
       var box = document.getElementById("keuTableContainer");
-      if (!bulan) return;
-
-      if (cacheKeuBulanMap[bulan]) {
-        box.innerHTML = bangunTabelStyled(cacheKeuBulanMap[bulan]);
+      var d = cacheKeuPublikV5;
+      if (!d) {
+        box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700;">Memuat data keuangan...</div>';
         return;
       }
 
-      tampilkanLoading("Memuat Rincian " + bulan + "...", "Mengambil catatan transaksi bulanan");
-      apiGet({ action: "keuanganBulan", bulan: bulan }, true).then(function(res) {
-        sembunyikanLoading();
-        if (!res || res.error) {
-          box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700;">' + escapeHTML((res && res.error) || "Data bulan ini belum tersedia.") + '</div>';
+      if (tabKeuanganAktif === "rekap") {
+        var rows = Array.isArray(d.rekapBulanan) ? d.rekapBulanan : [];
+        if (rows.length === 0) {
+          box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700;">Belum ada rekap kas bulanan.</div>';
           return;
         }
-        cacheKeuBulanMap[bulan] = res.data || [];
-        box.innerHTML = bangunTabelStyled(cacheKeuBulanMap[bulan]);
-      }).catch(function(err) {
-        sembunyikanLoading();
-        if (err && err.name === "AbortError") return;
-        box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#b91c1c; font-weight:700;">Gagal memuat rincian bulan ' + escapeHTML(bulan) + '.</div>';
-      });
+        var html = '<div class="table-wrap"><table class="tbl-keu-v5"><thead><tr>' +
+          '<th>Bulan</th><th>Iuran</th><th>Lain / Denda</th><th>Total Masuk</th><th>Pengeluaran</th><th>Saldo Akhir</th>' +
+          '</tr></thead><tbody>';
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          html += '<tr>' +
+            '<td>' + escapeHTML(r.bulan) + '</td>' +
+            '<td>' + formatRupiah(r.masukIuran) + '</td>' +
+            '<td>' + formatRupiah(r.masukDendaLain) + '</td>' +
+            '<td style="color:#059669; font-weight:800;">' + formatRupiah(r.totalMasuk) + '</td>' +
+            '<td style="color:#be123c; font-weight:800;">' + formatRupiah(r.totalKeluar) + '</td>' +
+            '<td style="color:#0f172a; font-weight:800;">' + formatRupiah(r.saldoAkhirBulan) + '</td>' +
+          '</tr>';
+        }
+        html += '</tbody></table></div>';
+        box.innerHTML = html;
+        return;
+      }
+
+      var bln = document.getElementById("selectBulanKeu").value || d.bulanDefault || "November";
+      var txMap = d.transaksiPerBulan || {};
+      var txList = Array.isArray(txMap[bln]) ? txMap[bln] : [];
+      if (txList.length === 0) {
+        box.innerHTML = '<div style="padding:1.4rem; text-align:center; color:#64748b; font-weight:700; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1;">Belum ada catatan transaksi pada bulan ' + escapeHTML(bln) + '.</div>';
+        return;
+      }
+
+      box.innerHTML = '<div class="pub-tx-list">' + txList.map(function(tx) {
+        var isOut = tx.jenis === "KELUAR";
+        var isCol = tx.tgl === "Kolektif";
+        var cls = "pub-tx-card" + (isOut ? " is-out" : (isCol ? " is-col" : ""));
+        return '<div class="' + cls + '">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div class="pub-tx-title">' + escapeHTML(tx.keterangan || "-") + '</div>' +
+            '<div class="pub-tx-meta">' + escapeHTML(tx.tgl || "-") + ' &bull; ' + escapeHTML(tx.kategori || "-") + '</div>' +
+          '</div>' +
+          '<div class="pub-tx-nom ' + (isOut ? 'out' : 'in') + '">' + (isOut ? '−' : '+') + formatRupiah(tx.nominal) + '</div>' +
+        '</div>';
+      }).join("") + '</div>';
     }
 
     function muatDataInventaris() {
@@ -3282,7 +3732,7 @@
       }
     }
 
-    var WALI_INTERACTIVE_SEL = "button, a.help-wa-btn, a.btn-wa-pembina-app, .recent-nis-item, .mini-avatar, .foto-frame";
+    var WALI_INTERACTIVE_SEL = "button, a.help-wa-btn, a.btn-wa-pembina-app, a.khp-wa-btn, .recent-nis-item, .mini-avatar, .foto-frame";
 
     document.addEventListener("pointerdown", function(e) {
       hasInteracted = true;
