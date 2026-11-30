@@ -117,18 +117,22 @@
     .container { width: 100%; max-width: 1140px; margin: -1.55rem auto 0; padding: 0 0.95rem; position: relative; z-index: 10; min-width: 0; }
 
     /* NAVIGASI */
-    .desktop-nav { display: none; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; gap: 6px; margin-bottom: 1.15rem; box-shadow: var(--shadow-sm); }
-    .dnav-btn { flex: 1; padding: 0.8rem; border: none; border-radius: 13px; background: transparent; color: var(--muted-dark); font-weight: 800; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+    .desktop-nav { display: none; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; gap: 5px; margin-bottom: 1.15rem; box-shadow: var(--shadow-sm); }
+    .dnav-btn { flex: 1; padding: 0.72rem 0.45rem; border: none; border-radius: 13px; background: transparent; color: var(--muted-dark); font-weight: 800; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
     .dnav-btn.active { background: linear-gradient(135deg, #065f46, #059669); color: white; box-shadow: 0 5px 12px rgba(6,95,70,0.24); }
     .dnav-btn.rekap-nav.active { background: linear-gradient(135deg, #b45309, #d97706); box-shadow: 0 5px 12px rgba(180,83,9,0.24); }
+    .dnav-btn.keu-nav.active { background: linear-gradient(135deg, #0369a1, #0284c7); box-shadow: 0 5px 12px rgba(2,132,199,0.25); }
+    .dnav-btn.abs-nav.active { background: linear-gradient(135deg, #4338ca, #6366f1); box-shadow: 0 5px 12px rgba(67,56,202,0.25); }
     .nav-pill-count { background: #ef4444; color: white; font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 99px; display: none; }
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; width: 100%; max-width: 100vw; background: rgba(255,255,255,0.98); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 7px 4px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }
-    .bnav-btn { position: relative; border: none; background: transparent; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 7px 2px; border-radius: 13px; cursor: pointer; font-size: 11px; font-weight: 700; min-width: 0; }
-    .bnav-btn i { font-size: 19px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; width: 100%; max-width: 100vw; background: rgba(255,255,255,0.98); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: stretch; gap: 2px; padding: 6px 3px calc(7px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(15,23,42,0.08); }
+    .bnav-btn { position: relative; flex: 1; border: none; background: transparent; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 12px; cursor: pointer; font-size: 10px; font-weight: 700; min-width: 0; }
+    .bnav-btn i { font-size: 17px; }
     .bnav-btn span { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bnav-btn.active { color: var(--primary); background: #ecfdf5; font-weight: 800; }
     .bnav-btn.rekap-nav.active { color: var(--gold-deep); background: #fffbeb; }
-    .bnav-dot { position: absolute; top: 3px; right: 14%; background: #dc2626; color: white; font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 99px; display: none; }
+    .bnav-btn.keu-nav.active { color: #0369a1; background: #e0f2fe; }
+    .bnav-btn.abs-nav.active { color: #4338ca; background: #eef2ff; }
+    .bnav-dot { position: absolute; top: 2px; right: 8%; background: #dc2626; color: white; font-size: 0.6rem; font-weight: 800; padding: 1px 5px; border-radius: 99px; display: none; }
     .main-view { display: none; width: 100%; min-width: 0; }
     .main-view.active { display: block; }
 
@@ -140,7 +144,7 @@
     .k-teal .kpi-ico { background: #ccfbf1; color: #0f766e; } .k-hijau .kpi-ico { background: #dcfce7; color: #047857; }
     .k-merah .kpi-ico { background: #ffe4e6; color: #be123c; } .k-emas .kpi-ico { background: #fef3c7; color: #b45309; }
     .kpi-lbl { font-size: 0.71rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 1.48rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.4px; }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.4px; }
     .kpi-sub { font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
     .k-teal .kpi-val { color: #0f766e; } .k-hijau .kpi-val { color: #047857; } .k-merah .kpi-val { color: #be123c; } .k-emas .kpi-val { color: #b45309; }
 
@@ -206,6 +210,8 @@
     .mode-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-radius: 16px; padding: 0.85rem 1.05rem; margin-bottom: 12px; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #064e3b; }
     .mode-banner.rekap-mode { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
     .mode-banner.jeda-alert { background: #eff6ff; border-color: #93c5fd; color: #0c4a6e; }
+    .mode-banner.keu-mode { background: #eff6ff; border-color: #93c5fd; color: #0c4a6e; }
+    .mode-banner.abs-mode { background: #eef2ff; border-color: #c7d2fe; color: #312e81; }
     .mode-banner strong { font-size: 0.93rem; display: block; }
     .mode-banner span { font-size: 0.78rem; font-weight: 600; opacity: 0.92; }
 
@@ -261,6 +267,7 @@
     .btn-save-mass { padding: 0.72rem 1.15rem; border: none; border-radius: 12px; background: linear-gradient(135deg, #059669, #10b981); color: white; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
     .btn-save-mass.amber { background: linear-gradient(135deg, #b45309, #d97706); }
     .btn-save-mass:disabled { opacity: 0.45; cursor: not-allowed; }
+
     /* DAFTAR SANTRI & WA */
     .sent-progress-card { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 0.95rem 1.1rem; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
     .sp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 800; margin-bottom: 7px; }
@@ -420,6 +427,83 @@
     .btn-mark-done { width: 100%; padding: 0.7rem; border-radius: 11px; border: 1.5px solid #86efac; background: #f0fdf4; color: #166534; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-next-foot { width: 100%; padding: 0.7rem; border-radius: 11px; border: 1.5px solid #0d9488; background: #0f766e; color: white; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
+    /* ============================================================
+       MODUL v5.0: KEUANGAN KAMAR & ABSENSI SETORAN 6 KELOMPOK
+       ============================================================ */
+    .keu-subtabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; background: white; border: 1px solid var(--border); border-radius: 16px; padding: 6px; margin-bottom: 13px; box-shadow: var(--shadow-sm); }
+    .keu-stab-btn { border: none; background: transparent; color: var(--muted-dark); font-size: 0.8rem; font-weight: 800; padding: 0.68rem 0.4rem; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+    .keu-stab-btn.active { background: linear-gradient(135deg, #0369a1, #0284c7); color: white; box-shadow: 0 4px 10px rgba(2,132,199,0.22); }
+    .keu-stab-pane { display: none; }
+    .keu-stab-pane.active { display: block; animation: pmScreenPopIn 0.22s ease both; }
+
+    .keu-migrasi-banner { display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 18px; padding: 1rem 1.15rem; margin-bottom: 13px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .keu-migrasi-banner strong { display: block; font-size: 0.92rem; color: #92400e; }
+    .keu-migrasi-banner span { display: block; font-size: 0.78rem; color: #78350f; font-weight: 600; }
+
+    .keu-form-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; margin-bottom: 10px; }
+    .keu-tx-list, .keu-tgh-list, .keu-iur-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .keu-tx-item { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid #10b981; border-radius: 14px; padding: 0.78rem 0.92rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .keu-tx-item.is-out { border-left-color: #e11d48; background: #fffafa; }
+    .keu-tx-meta { font-size: 0.72rem; color: var(--muted-dark); font-weight: 600; margin-top: 2px; }
+    .keu-tx-nom { font-size: 0.95rem; font-weight: 800; white-space: nowrap; text-align: right; }
+    .keu-tx-nom.in { color: #059669; } .keu-tx-nom.out { color: #be123c; }
+
+    .keu-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 13px; border: 1px solid var(--border); }
+    .keu-tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 520px; }
+    .keu-tbl th { background: #0f172a; color: white; padding: 0.62rem 0.55rem; font-weight: 800; text-align: center; white-space: nowrap; }
+    .keu-tbl td { padding: 0.56rem 0.55rem; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; white-space: nowrap; }
+    .keu-tbl td:first-child { text-align: left; font-weight: 800; color: var(--text); }
+    .keu-tbl tr:nth-child(even) td { background: #f8fafc; }
+
+    .iur-row { background: white; border: 1.5px solid var(--border); border-radius: 15px; padding: 0.82rem 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .iur-row.is-lunas { border-color: #86efac; background: #f0fdf4; }
+    .iur-row.is-pembina { border-style: dashed; border-color: #93c5fd; background: #f8fcff; }
+    .btn-iur-toggle { padding: 0.52rem 0.88rem; border-radius: 11px; border: none; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; }
+    .btn-iur-toggle.bayar { background: linear-gradient(135deg, #065f46, #059669); color: white; }
+    .btn-iur-toggle.batal { background: white; border: 1.5px solid #86efac; color: #166534; }
+
+    .tgh-card { background: white; border: 1.5px solid #fecdd3; border-left: 4px solid #e11d48; border-radius: 16px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 8px; }
+    .tgh-card.is-lunas { border-color: #bbf7d0; border-left-color: #10b981; background: #f8fffb; }
+    .tgh-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .tgh-nom-box { text-align: right; flex-shrink: 0; }
+    .tgh-nom { font-size: 1.05rem; font-weight: 800; color: #be123c; }
+    .tgh-card.is-lunas .tgh-nom { color: #059669; }
+    .tgh-old-nom { font-size: 0.72rem; color: #94a3b8; text-decoration: line-through; font-weight: 700; display: block; }
+    .tgh-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tgh-pill { font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #f1f5f9; color: #334155; }
+    .tgh-pill.kat-laundry { background: #fef3c7; color: #92400e; }
+    .tgh-pill.kat-alpha { background: #ffe4e6; color: #be123c; }
+    .tgh-pill.kat-talangan { background: #e0f2fe; color: #0369a1; }
+    .tgh-pill.lipat-warn { background: #be123c; color: white; }
+    .tgh-pill.lunas-ok { background: #dcfce7; color: #166534; }
+    .tgh-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed #e2e8f0; }
+    .btn-lunasi { padding: 0.5rem 0.92rem; border: none; border-radius: 10px; background: linear-gradient(135deg, #059669, #10b981); color: white; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+
+    .abs-ctrl-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .abs-quick-dates { display: flex; gap: 6px; flex-wrap: wrap; }
+    .abs-hero { background: linear-gradient(135deg, #312e81, #4f46e5); color: white; border-radius: 18px; padding: 1rem 1.15rem; margin-bottom: 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .abs-hero.is-off { background: linear-gradient(135deg, #475569, #64748b); }
+    .abs-hero h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .abs-hero small { display: block; opacity: 0.9; font-size: 0.79rem; margin-top: 2px; }
+    .abs-hero-pill { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.38); padding: 4px 12px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
+
+    .abs-santri-card { background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 0.95rem 1rem; margin-bottom: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .abs-status-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+    .abs-opt-btn { padding: 0.62rem 0.3rem; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: var(--muted-dark); font-size: 0.78rem; font-weight: 800; cursor: pointer; text-align: center; }
+    .abs-opt-btn.active[data-st="Setor"] { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .abs-opt-btn.active[data-st="Sakit"] { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .abs-opt-btn.active[data-st="Izin"] { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .abs-opt-btn.active[data-st="Alpha"] { background: #ffe4e6; border-color: #e11d48; color: #be123c; }
+
+    .abs-week-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 7px; margin-bottom: 13px; }
+    .abs-day-chip { background: white; border: 1.5px solid var(--border); border-radius: 13px; padding: 0.62rem 0.68rem; text-align: left; cursor: pointer; }
+    .abs-day-chip.is-cur { border-color: #4f46e5; background: #eef2ff; }
+    .abs-day-chip.is-off { background: #f8fafc; opacity: 0.85; }
+    .abs-day-chip strong { display: block; font-size: 0.74rem; color: var(--text); }
+    .abs-day-chip span { display: block; font-size: 0.72rem; font-weight: 800; color: #4338ca; margin-top: 2px; }
+    .abs-day-chip.is-off span { color: #64748b; }
+
     #pdf-chart-stage { position: fixed; left: -9999px; top: -9999px; width: 900px; height: 240px; background: white; }
 
     @media (min-width: 768px) {
@@ -442,11 +526,14 @@
       .search-input { max-width: 270px; }
       .santri-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
       .mtab-btn { font-size: 0.8rem; }
+      .keu-form-grid.cols-3 { grid-template-columns: 160px 1fr 1fr; }
+      .keu-form-grid.cols-4 { grid-template-columns: 150px 1fr 165px 1.2fr; }
+      .abs-ctrl-grid { grid-template-columns: 1.2fr 1fr; align-items: end; }
     }
     @media (min-width: 1024px) { .santri-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 
     /* ============================================================
-       ANIMASI INTERAKTIF, GELEMBUNG RINGAN & POPUP BURAM (v4.1)
+       ANIMASI INTERAKTIF, GELEMBUNG RINGAN & POPUP BURAM (v4.1 / v5.0)
        ============================================================ */
     .pm-bg-bubbles {
       position: fixed; inset: 0; z-index: 0;
@@ -499,7 +586,8 @@
     .btn-card-open, .btn-next-head, .btn-close-modal, .mtab-btn, .btn-jalur,
     .btn-cancel-edit, .btn-save-sheet, .btn-row-act, .btn-tpl, .btn-pdf,
     .btn-pdf-sem, .btn-wa, .btn-mark-done, .btn-next-foot, .pm-sound-btn,
-    .top-item, .perhatian-item {
+    .top-item, .perhatian-item, .keu-stab-btn, .btn-iur-toggle, .btn-lunasi,
+    .abs-opt-btn, .abs-day-chip {
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.18s ease, background-color 0.18s ease,
                   border-color 0.18s ease, opacity 0.18s ease;
@@ -513,7 +601,9 @@
     .btn-jalur:not(:disabled):active, .btn-cancel-edit:active, .btn-save-sheet:not(:disabled):active,
     .btn-row-act:active, .btn-tpl:active, .btn-pdf:active, .btn-pdf-sem:active,
     .btn-wa:not(:disabled):active, .btn-mark-done:active, .btn-next-foot:active,
-    .pm-sound-btn:active, .top-item:active, .perhatian-item:active {
+    .pm-sound-btn:active, .top-item:active, .perhatian-item:active,
+    .keu-stab-btn:active, .btn-iur-toggle:active, .btn-lunasi:active,
+    .abs-opt-btn:active, .abs-day-chip:active {
       transform: scale(0.94) !important;
     }
     .btn-eye:active { transform: translateY(-50%) scale(0.9) !important; }
@@ -572,7 +662,7 @@
       .pm-bg-bubbles, .pm-tap-ripple, .pm-tap-bubble, .pm-sound-btn { display: none !important; }
     }
   </style>
-  </head>
+</head>
 <body>
 
   <!-- 1. GERBANG PIN PEMBINA / PENGURUS -->
@@ -584,7 +674,7 @@
       </div>
       <div class="login-badge"><i class="fa-solid fa-shield-halved"></i> Akses Pembina &amp; Pengurus</div>
       <h1>Kamar Maqomin Amin 09</h1>
-      <p>Hafalan Riil &bull; Rekap Setoran &bull; Rapor PDF &amp; WA (v4.1)</p>
+      <p>Hafalan Riil &bull; Rekap Setoran &bull; Keuangan &amp; 6 Kelompok (v5.0)</p>
 
       <div class="pin-wrap">
         <input type="password" id="inputPin" autocomplete="off" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter'){ event.preventDefault(); masukPembina(); }">
@@ -601,7 +691,7 @@
     </div>
   </div>
 
-  <!-- 2. DASBOR UTAMA v4.0 -->
+  <!-- 2. DASBOR UTAMA v5.0 -->
   <div id="dashboard-screen">
     <div class="topbar">
       <div class="topbar-inner">
@@ -630,6 +720,8 @@
         <button type="button" class="dnav-btn" data-view="hafalan" onclick="pindahView('hafalan')"><i class="fa-solid fa-book-quran"></i> Hafalan Riil <span class="nav-pill-count" id="deskHafBadge">0</span></button>
         <button type="button" class="dnav-btn rekap-nav" data-view="rekap" onclick="pindahView('rekap')"><i class="fa-solid fa-calendar-week"></i> Rekap Setoran <span class="nav-pill-count" id="deskRekBadge">0</span></button>
         <button type="button" class="dnav-btn" data-view="santri" onclick="pindahView('santri')"><i class="fa-solid fa-users"></i> Santri &amp; WA</button>
+        <button type="button" class="dnav-btn keu-nav pembina-only" data-view="keuangan" onclick="pindahView('keuangan')"><i class="fa-solid fa-wallet"></i> Keuangan <span class="nav-pill-count" id="deskKeuBadge">0</span></button>
+        <button type="button" class="dnav-btn abs-nav pembina-only" data-view="absensi" onclick="pindahView('absensi')"><i class="fa-solid fa-people-group"></i> 6 Kelompok</button>
       </div>
 
       <!-- VIEW 1: BERANDA ANALITIK + ALAT CEPAT + STATUS + PENGUMUMAN -->
@@ -846,18 +938,249 @@
 
         <div class="santri-grid" id="gridSantri"></div>
       </section>
+
+      <!-- VIEW 5: KEUANGAN KAMAR (KHUSUS PIN PEMBINA) -->
+      <section id="view-keuangan" class="main-view pembina-only">
+        <div class="mode-banner keu-mode">
+          <div>
+            <strong><i class="fa-solid fa-wallet"></i> Keuangan Kamar Terpadu (Kas, Iuran &amp; Denda)</strong>
+            <span>Pelunasan iuran dan tagihan/denda otomatis tercatat ke <b>Kas Kamar</b> tanpa input ganda. Denda Laundry otomatis berlipat 2x setiap 7 hari.</span>
+          </div>
+          <button type="button" class="btn-mini-tool" onclick="muatDataKeuanganPembina(true)"><i class="fa-solid fa-rotate"></i> Muat Ulang</button>
+        </div>
+
+        <div id="keuMigrasiBanner" class="keu-migrasi-banner">
+          <div>
+            <strong><i class="fa-solid fa-database"></i> Data Keuangan v5.0 Belum Dimigrasi</strong>
+            <span>Klik tombol di samping untuk memindahkan seluruh catatan Juli–November (Saldo Rp1.379.300) + 13 tagihan Alpha November secara otomatis.</span>
+          </div>
+          <button type="button" class="btn-save-ann" onclick="jalankanMigrasiV5DariDasbor()"><i class="fa-solid fa-wand-magic-sparkles"></i> Jalankan Migrasi 1-Klik</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card k-teal">
+            <div class="kpi-top"><div class="kpi-lbl">Saldo Kas Kamar</div><div class="kpi-ico"><i class="fa-solid fa-vault"></i></div></div>
+            <div class="kpi-val" id="keuKpiSaldo">Rp0</div>
+            <div class="kpi-sub">Saldo real-time buku kas</div>
+          </div>
+          <div class="kpi-card k-hijau">
+            <div class="kpi-top"><div class="kpi-lbl">Total Pemasukan</div><div class="kpi-ico"><i class="fa-solid fa-arrow-down"></i></div></div>
+            <div class="kpi-val" id="keuKpiMasuk">Rp0</div>
+            <div class="kpi-sub">Iuran, denda &amp; saldo awal</div>
+          </div>
+          <div class="kpi-card k-merah">
+            <div class="kpi-top"><div class="kpi-lbl">Total Pengeluaran</div><div class="kpi-ico"><i class="fa-solid fa-arrow-up"></i></div></div>
+            <div class="kpi-val" id="keuKpiKeluar">Rp0</div>
+            <div class="kpi-sub">Operasional &amp; talangan</div>
+          </div>
+          <div class="kpi-card k-emas">
+            <div class="kpi-top"><div class="kpi-lbl">Tunggakan Aktif</div><div class="kpi-ico"><i class="fa-solid fa-file-invoice-dollar"></i></div></div>
+            <div class="kpi-val" id="keuKpiTunggakan">Rp0</div>
+            <div class="kpi-sub" id="keuKpiTunggakanSub">0 tagihan belum lunas</div>
+          </div>
+        </div>
+
+        <div class="keu-subtabs">
+          <button type="button" class="keu-stab-btn active" data-ktab="kas" onclick="pindahSubTabKeuangan('kas')"><i class="fa-solid fa-book"></i> Kas &amp; Rekap</button>
+          <button type="button" class="keu-stab-btn" data-ktab="iuran" onclick="pindahSubTabKeuangan('iuran')"><i class="fa-solid fa-list-check"></i> Iuran Bulanan</button>
+          <button type="button" class="keu-stab-btn" data-ktab="tagihan" onclick="pindahSubTabKeuangan('tagihan')"><i class="fa-solid fa-bell"></i> Tagihan &amp; Denda <span class="nav-pill-count" id="keuTghBadge">0</span></button>
+        </div>
+
+        <!-- SUB-TAB 1: KAS & REKAP BULANAN -->
+        <div id="kpane-kas" class="keu-stab-pane active">
+          <div class="bento-box" style="margin-bottom:13px;">
+            <h3 class="box-title"><span><i class="fa-solid fa-plus-circle" style="color:#0284c7;"></i> Catat Transaksi Kas Manual</span></h3>
+            <div class="keu-form-grid cols-4">
+              <div class="mass-field"><label for="inKasTanggal">Tanggal</label><input type="date" id="inKasTanggal"></div>
+              <div class="mass-field">
+                <label for="inKasJenis">Jenis Transaksi</label>
+                <select id="inKasJenis" onchange="sinkronOpsiKategoriKas()">
+                  <option value="KELUAR" selected>Pengeluaran Kas (Keluar)</option>
+                  <option value="MASUK">Pemasukan Kas Lainnya (Masuk)</option>
+                </select>
+              </div>
+              <div class="mass-field">
+                <label for="inKasKategori">Kategori</label>
+                <select id="inKasKategori"></select>
+              </div>
+              <div class="mass-field"><label for="inKasNominal">Nominal (Rp)</label><input type="number" id="inKasNominal" min="100" step="100" inputmode="numeric" placeholder="Misal: 25000"></div>
+            </div>
+            <div class="keu-form-grid" style="margin-bottom:10px;">
+              <div class="mass-field"><label for="inKasKeterangan">Keterangan Transaksi</label><input type="text" id="inKasKeterangan" placeholder="Contoh: Beli cairan pel &amp; pewangi lantai kamar"></div>
+            </div>
+            <button type="button" id="btnSimpanKas" class="btn-save-sheet" onclick="simpanTransaksiKasManual()"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Buku Kas Kamar</button>
+          </div>
+
+          <div class="bento-box" style="margin-bottom:13px;">
+            <h3 class="box-title"><span><i class="fa-solid fa-table" style="color:#0f766e;"></i> Rekap Kas Per Bulan (Juli – Juni)</span></h3>
+            <div class="keu-table-wrap" id="keuRekapBulanWrap"></div>
+          </div>
+
+          <div class="bento-box">
+            <h3 class="box-title">
+              <span><i class="fa-solid fa-receipt" style="color:#0369a1;"></i> Riwayat Transaksi Kas</span>
+            </h3>
+            <div class="keu-form-grid cols-3" style="margin-bottom:11px;">
+              <div class="mass-field">
+                <label for="fltKasBulan">Filter Bulan</label>
+                <select id="fltKasBulan" onchange="renderDaftarKasPembina()"></select>
+              </div>
+              <div class="mass-field">
+                <label for="fltKasJenis">Filter Jenis</label>
+                <select id="fltKasJenis" onchange="renderDaftarKasPembina()">
+                  <option value="SEMUA">Semua (Masuk &amp; Keluar)</option>
+                  <option value="KELUAR">Hanya Pengeluaran</option>
+                  <option value="MASUK">Hanya Pemasukan</option>
+                </select>
+              </div>
+              <div class="mass-field"><label for="fltKasCari">Cari Keterangan</label><input type="text" id="fltKasCari" placeholder="Cari laundry, pulsa, nama..." oninput="renderDaftarKasPembina()"></div>
+            </div>
+            <div class="keu-tx-list" id="keuKasListBox"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: IURAN BULANAN & SEMESTER -->
+        <div id="kpane-iuran" class="keu-stab-pane">
+          <div class="bento-box" style="margin-bottom:13px;">
+            <div class="keu-form-grid cols-3" style="margin-bottom:8px;">
+              <div class="mass-field">
+                <label for="selPeriodeIuran">Pilih Periode Iuran</label>
+                <select id="selPeriodeIuran" onchange="renderDaftarIuranPembina()"></select>
+              </div>
+              <div class="mass-field">
+                <label for="fltIuranStatus">Filter Status</label>
+                <select id="fltIuranStatus" onchange="renderDaftarIuranPembina()">
+                  <option value="SEMUA">Semua Peserta</option>
+                  <option value="BELUM">Belum Lunas</option>
+                  <option value="LUNAS">Sudah Lunas</option>
+                </select>
+              </div>
+              <div class="mass-field"><label for="fltIuranCari">Cari Nama Santri</label><input type="text" id="fltIuranCari" placeholder="Ketik nama santri..." oninput="renderDaftarIuranPembina()"></div>
+            </div>
+            <div class="target-rule-strip" id="iuranProgressStrip">Memuat progres iuran...</div>
+          </div>
+          <div class="keu-iur-list" id="keuIuranListBox"></div>
+        </div>
+
+        <!-- SUB-TAB 3: TAGIHAN & DENDA (LAUNDRY BERLIPAT, ALPHA, TALANGAN) -->
+        <div id="kpane-tagihan" class="keu-stab-pane">
+          <div class="bento-box" style="margin-bottom:13px;">
+            <h3 class="box-title"><span><i class="fa-solid fa-file-circle-plus" style="color:#d97706;"></i> Tambah Tagihan / Denda Santri</span></h3>
+            <div class="keu-form-grid cols-4">
+              <div class="mass-field"><label for="inTghTanggal">Tanggal</label><input type="date" id="inTghTanggal"></div>
+              <div class="mass-field"><label for="inTghSantri">Pilih Santri</label><select id="inTghSantri"></select></div>
+              <div class="mass-field">
+                <label for="inTghKategori">Kategori Tagihan</label>
+                <select id="inTghKategori" onchange="onUbahKategoriTagihan()">
+                  <option value="Denda Laundry">Denda Laundry (Rp2.000 • 2x/7hr)</option>
+                  <option value="Alpha Setoran">Alpha Setoran (Rp5.000)</option>
+                  <option value="Talangan / Hutang">Talangan / Hutang (Berobat/Kitab)</option>
+                  <option value="Denda Piket">Denda Piket</option>
+                  <option value="Denda Lainnya">Denda Lainnya</option>
+                </select>
+              </div>
+              <div class="mass-field"><label for="inTghNominal">Nominal Dasar (Rp)</label><input type="number" id="inTghNominal" min="500" step="500" inputmode="numeric" value="2000"></div>
+            </div>
+            <div class="keu-form-grid" style="margin-bottom:8px;">
+              <div class="mass-field"><label for="inTghKeterangan">Keterangan</label><input type="text" id="inTghKeterangan" placeholder="Contoh: Baju kotor berserakan (masuk laundry sosial)"></div>
+            </div>
+            <div style="margin-bottom:11px;">
+              <label class="chk-inline" style="color:#92400e;">
+                <input type="checkbox" id="inTghLipat7" checked>
+                <span>Otomatis berlipat 2x setiap 7 hari belum dibayar (Rp2.000 &rarr; Rp4.000 &rarr; Rp8.000 &rarr; dst.)</span>
+              </label>
+            </div>
+            <button type="button" id="btnTambahTagihan" class="btn-save-sheet amber" onclick="simpanTagihanDendaBaru()"><i class="fa-solid fa-plus"></i> Tambahkan ke Daftar Tagihan</button>
+          </div>
+
+          <div class="bento-box">
+            <div class="toolbar" style="margin-bottom:11px; padding:0; border:none; box-shadow:none;">
+              <input type="text" id="fltTghCari" class="search-input" placeholder="Cari nama santri atau keterangan..." oninput="renderDaftarTagihanPembina()">
+              <div class="filter-chips">
+                <button type="button" class="chip active" data-tflt="BELUM" onclick="setFilterTagihan('BELUM', this)">Belum Lunas</button>
+                <button type="button" class="chip" data-tflt="LUNAS" onclick="setFilterTagihan('LUNAS', this)">Riwayat Lunas</button>
+                <button type="button" class="chip" data-tflt="SEMUA" onclick="setFilterTagihan('SEMUA', this)">Semua</button>
+              </div>
+            </div>
+            <div class="keu-tgh-list" id="keuTagihanListBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ABSENSI SETORAN 6 KELOMPOK (KHUSUS PIN PEMBINA) -->
+      <section id="view-absensi" class="main-view pembina-only">
+        <div class="mode-banner abs-mode">
+          <div>
+            <strong><i class="fa-solid fa-people-group"></i> Absensi Setoran Kamar — Rotasi 6 Kelompok (4 Santri/Hari)</strong>
+            <span>Ubah status hari ke <b>Jum'at / Libur</b> untuk menggeser giliran otomatis. Status <b>Alpha</b> otomatis menambah tagihan <b>Rp5.000</b>.</span>
+          </div>
+          <button type="button" class="btn-mini-tool" onclick="muatDataAbsensiSetoran(absTanggalAktif, true)"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+        </div>
+
+        <div class="mass-header-card">
+          <div class="abs-ctrl-grid">
+            <div>
+              <div class="mass-field" style="margin-bottom:7px;">
+                <label for="absTanggalInput" style="color:#3730a3;"><i class="fa-regular fa-calendar"></i> Pilih Tanggal Operasional</label>
+                <input type="date" id="absTanggalInput" onchange="muatDataAbsensiSetoran(this.value, true)">
+              </div>
+              <div class="abs-quick-dates">
+                <button type="button" class="btn-mini-tool" onclick="geserTanggalAbsensi(-1)">&larr; Kemarin</button>
+                <button type="button" class="btn-mini-tool" onclick="muatDataAbsensiSetoran(todayYmd(), true)">Hari Ini</button>
+                <button type="button" class="btn-mini-tool" onclick="geserTanggalAbsensi(1)">Besok &rarr;</button>
+              </div>
+            </div>
+            <div>
+              <div class="mass-field" style="margin-bottom:7px;">
+                <label for="absStatusHariSelect" style="color:#3730a3;"><i class="fa-solid fa-toggle-on"></i> Status Hari Ini (Geser Rotasi)</label>
+                <select id="absStatusHariSelect">
+                  <option value="Aktif">Aktif (Hari Wajib Setor)</option>
+                  <option value="Jum'at">Jum'at (Libur Rutin)</option>
+                  <option value="Libur">Libur (Agenda/Libur Pondok)</option>
+                </select>
+              </div>
+              <button type="button" id="btnSimpanStatusHari" class="btn-jalur" style="width:100%; padding:0.62rem;" onclick="simpanStatusHariAbsensi()"><i class="fa-solid fa-floppy-disk"></i> Simpan Status Hari</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="absHeroBox" class="abs-hero">
+          <div>
+            <h3 id="absHeroTitle">Memuat jadwal rotasi...</h3>
+            <small id="absHeroSub">Rotasi 6 Kelompok • 4 Santri/Hari</small>
+          </div>
+          <span class="abs-hero-pill" id="absHeroPill">-</span>
+        </div>
+
+        <div id="absWajibListBox"></div>
+
+        <div id="absSaveWrap" style="display:none; margin-bottom:14px;">
+          <button type="button" id="btnSimpanAbsensi" class="btn-save-sheet" style="background:linear-gradient(135deg,#3730a3,#4f46e5);" onclick="simpanAbsensiHarian()"><i class="fa-solid fa-check-double"></i> Simpan Absensi 4 Santri Hari Ini</button>
+        </div>
+
+        <div class="bento-box" style="margin-bottom:13px;">
+          <h3 class="box-title"><span><i class="fa-solid fa-calendar-days" style="color:#4338ca;"></i> Jadwal Rotasi 7 Hari ke Depan (Klik untuk Pindah Tanggal)</span></h3>
+          <div class="abs-week-strip" id="absWeekStrip"></div>
+        </div>
+
+        <div class="bento-box">
+          <h3 class="box-title"><span id="absRekapBulanTitle"><i class="fa-solid fa-chart-simple" style="color:#4338ca;"></i> Rekap Keaktifan 6 Kelompok Bulan Ini</span></h3>
+          <div class="keu-table-wrap" id="absRekapTableWrap"></div>
+        </div>
+      </section>
     </div>
 
     <!-- NAVIGASI BAWAH HP -->
     <nav class="bottom-nav">
       <button type="button" class="bnav-btn active" data-view="beranda" onclick="pindahView('beranda')"><i class="fa-solid fa-chart-pie"></i><span>Beranda</span></button>
-      <button type="button" class="bnav-btn" data-view="hafalan" onclick="pindahView('hafalan')"><i class="fa-solid fa-book-quran"></i><span>Hafalan Riil</span><span class="bnav-dot" id="mobHafBadge">0</span></button>
-      <button type="button" class="bnav-btn rekap-nav" data-view="rekap" onclick="pindahView('rekap')"><i class="fa-solid fa-calendar-week"></i><span>Rekap Setoran</span><span class="bnav-dot" id="mobRekBadge">0</span></button>
-      <button type="button" class="bnav-btn" data-view="santri" onclick="pindahView('santri')"><i class="fa-solid fa-users"></i><span>Santri &amp; WA</span></button>
+      <button type="button" class="bnav-btn" data-view="hafalan" onclick="pindahView('hafalan')"><i class="fa-solid fa-book-quran"></i><span>Riil</span><span class="bnav-dot" id="mobHafBadge">0</span></button>
+      <button type="button" class="bnav-btn rekap-nav" data-view="rekap" onclick="pindahView('rekap')"><i class="fa-solid fa-calendar-week"></i><span>Rekap</span><span class="bnav-dot" id="mobRekBadge">0</span></button>
+      <button type="button" class="bnav-btn" data-view="santri" onclick="pindahView('santri')"><i class="fa-solid fa-users"></i><span>Santri</span></button>
+      <button type="button" class="bnav-btn keu-nav pembina-only" data-view="keuangan" onclick="pindahView('keuangan')"><i class="fa-solid fa-wallet"></i><span>Kas</span><span class="bnav-dot" id="mobKeuBadge">0</span></button>
+      <button type="button" class="bnav-btn abs-nav pembina-only" data-view="absensi" onclick="pindahView('absensi')"><i class="fa-solid fa-people-group"></i><span>6 Kel</span></button>
     </nav>
   </div>
-
-  <!-- 3. MODAL SANTRI (4 TAB TERPISAH + NAVIGASI SANTRI BERIKUTNYA) -->
+<!-- 3. MODAL SANTRI (4 TAB TERPISAH + NAVIGASI SANTRI BERIKUTNYA) -->
   <div id="modalRapor" class="modal-backdrop" onclick="if(event.target === this) tutupModal()">
     <div class="modal-box">
       <div class="modal-header">
@@ -1003,6 +1326,7 @@
           <div id="isiRiwayatHafModal"></div>
         </div>
       </div>
+
       <!-- TAB 3: INPUT SATUAN REKAPAN SETORAN MINGGUAN -->
       <div id="pane-rekap" class="modal-pane">
         <div class="form-hint amber"><i class="fa-solid fa-calendar-week"></i> Tersimpan di tab <b>Rekap Setoran</b>. Target otomatis <b>Hari Efektif - 1</b> (&lt;3 hari cukup catat jumlah setoran). Keterangan hanya untuk <b>sakit/izin</b>.</div>
@@ -1073,9 +1397,10 @@
   <div id="pdf-chart-stage">
     <canvas id="pdfChartCanvas" width="900" height="240"></canvas>
   </div>
+
   <script>
     // =========================================================================
-    // KONFIGURASI SERVER API, LINK PERMANEN & KONSTANTA (v4.0 FINAL)
+    // KONFIGURASI SERVER API, LINK PERMANEN & KONSTANTA (v5.0 FINAL)
     // =========================================================================
     var API_URL = "https://script.google.com/macros/s/AKfycbwkimilgQq9LSHB_76eTzzjItmk-Jc_jOC8BMi6HlL7_LP-oFcop5CIBk8WilwSZygk/exec";
     var PORTAL_WALI_URL = "https://budiadjie.github.io/ma09-database/";
@@ -1435,8 +1760,7 @@
       }
       Swal.fire({ icon: 'info', title: 'Cara Pasang di Layar Utama', html: '<div style="text-align:left; font-size:0.88rem; line-height:1.6;"><b>1.</b> Ketuk ikon <b>titik tiga (⋮)</b> di pojok kanan atas Chrome.<br><b>2.</b> Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.<br><b>3.</b> Ketuk <b>Instal / Tambah</b>.</div>', confirmButtonColor: '#065f46' });
     }
-
-    // =========================================================================
+  // =========================================================================
     // HELPER API, TANGGAL & PEMBERSIH TEKS PDF
     // =========================================================================
     function apiPost(payload) {
@@ -1515,7 +1839,7 @@
     }
 
     // =========================================================================
-    // LOGIN DUAL-PIN, SINKRONISASI, PERAN & KELUAR
+    // LOGIN DUAL-PIN, SINKRONISASI, PERAN & KELUAR (TERINTEGRASI v5.0)
     // =========================================================================
     function masukPembina() {
       var pin = String(document.getElementById("inputPin").value || "").trim();
@@ -1541,6 +1865,7 @@
         muatDataDariServer(pinAktif);
       }
     }
+
     function konfirmasiKeluarPembina() {
       var n = hitungTotalBelumDisimpan();
       var pesan = n > 0
@@ -1583,6 +1908,10 @@
           tanggalCetakServer = res.tanggalCetak || "";
           petaTerkirim = res.statusKirimMap || {};
 
+          // Reset cache modul v5.0 agar selalu sinkron setiap segarkan/login
+          dataKeuanganPembina = null;
+          dataAbsensiPembina = null;
+
           document.body.classList.toggle("role-pengurus", roleAktif === "PENGURUS");
           document.getElementById("roleBadge").innerText = roleAktif === "PENGURUS" ? "Pengurus" : "Pembina";
           document.getElementById("topbarSubtitle").innerText = "Kamar Maqomin Amin 09 • Sinkron " + (tanggalCetakServer || "Hari Ini");
@@ -1603,11 +1932,19 @@
           perbaruiBannerTargetRekap();
           renderDaftarSantri();
 
+          if (roleAktif === "PENGURUS" && (viewAktif === "keuangan" || viewAktif === "absensi")) {
+            pindahView("beranda");
+          } else if (roleAktif === "PEMBINA" && viewAktif === "keuangan") {
+            muatDataKeuanganPembina(true);
+          } else if (roleAktif === "PEMBINA" && viewAktif === "absensi") {
+            muatDataAbsensiSetoran(absTanggalAktif || todayYmd(), true);
+          }
+
           if (typeof callbackSelesai === "function") callbackSelesai();
         })
         .catch(function() {
           if (btn) btn.disabled = false;
-          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Pastikan Kode.gs v4.0 sudah di-deploy dan internet stabil.', confirmButtonColor: '#065f46' });
+          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Pastikan Kode.gs v5.0 dan KeuanganAbsensi.gs sudah di-deploy serta internet stabil.', confirmButtonColor: '#065f46' });
         });
     }
 
@@ -1615,10 +1952,20 @@
       pinAktif = ""; roleAktif = "PEMBINA"; semuaSantri = []; ringkasanKamar = {}; petaTerkirim = {};
       pengumumanKamar = { aktif: false, judul: "", isi: "", diperbarui: "" };
       statusKegiatanKamar = { mode: "AKTIF", keterangan: "", diperbarui: "" };
+      dataKeuanganPembina = null; dataAbsensiPembina = null; absTanggalAktif = ""; absPilihanSementara = {};
       avatarResolvedCache = Object.create(null); avatarInFlight = Object.create(null); avatarTaskQueue = [];
+      ["deskKeuBadge", "mobKeuBadge", "keuTghBadge"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
       document.getElementById("inputPin").value = "";
       document.body.classList.remove("dash-active", "role-pengurus");
       tutupModal();
+      viewAktif = "beranda";
+      var viewsReset = document.querySelectorAll(".main-view");
+      for (var vr = 0; vr < viewsReset.length; vr++) viewsReset[vr].classList.toggle("active", viewsReset[vr].id === "view-beranda");
+      var btnsReset = document.querySelectorAll(".dnav-btn, .bnav-btn");
+      for (var br = 0; br < btnsReset.length; br++) btnsReset[br].classList.toggle("active", btnsReset[br].getAttribute("data-view") === "beranda");
       if (sebaranChartInstance) { sebaranChartInstance.destroy(); sebaranChartInstance = null; }
       document.getElementById("dashboard-screen").style.display = "none";
       document.getElementById("login-screen").style.display = "flex";
@@ -1979,18 +2326,22 @@
     }
 
     // =========================================================================
-    // NAVIGASI 4 VIEW UTAMA & BERANDA ANALITIK (DETEKSI BERUNTUN)
+    // NAVIGASI 6 VIEW UTAMA & BERANDA ANALITIK (TERINTEGRASI v5.0)
     // =========================================================================
     function pindahView(nama) {
+      if ((nama === "keuangan" || nama === "absensi") && roleAktif !== "PEMBINA") return;
       viewAktif = nama;
       var views = document.querySelectorAll(".main-view");
       for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
-      document.getElementById("view-" + nama).classList.add("active");
+      var targetView = document.getElementById("view-" + nama);
+      if (targetView) targetView.classList.add("active");
       var btns = document.querySelectorAll(".dnav-btn, .bnav-btn");
       for (var j = 0; j < btns.length; j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-view") === nama);
 
       if (nama === "beranda") { setTimeout(renderGrafikSebaran, 50); hydrateAvatars(document.getElementById("view-beranda")); }
       else if (nama === "santri") hydrateAvatars(document.getElementById("gridSantri"));
+      else if (nama === "keuangan") muatDataKeuanganPembina(false);
+      else if (nama === "absensi") muatDataAbsensiSetoran(absTanggalAktif || todayYmd(), false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2086,8 +2437,10 @@
 
       if (viewAktif === "beranda") setTimeout(renderGrafikSebaran, 50);
     }
+
     function renderGrafikSebaran() {
       if (sebaranChartInstance) { sebaranChartInstance.destroy(); sebaranChartInstance = null; }
+      if (!pinAktif) return;
       var canvas = document.getElementById("sebaranJuzCanvas");
       if (!canvas || typeof Chart === "undefined") return;
       var labels = (ringkasanKamar && Array.isArray(ringkasanKamar.sebaranLabels)) ? ringkasanKamar.sebaranLabels : ["<5 Juz", "5-9 Juz", "10-14 Juz", "15-19 Juz", "20-29 Juz", "Khatam"];
@@ -2103,8 +2456,7 @@
         }
       });
     }
-
-    // =========================================================================
+// =========================================================================
     // VIEW 2: INPUT MASSAL HAFALAN RIIL (+ TYPO GUARD MUNDUR)
     // =========================================================================
     function bangunDaftarHafalanMassal() {
@@ -2466,12 +2818,13 @@
         });
       });
     }
+
     // =========================================================================
     // VIEW 4: DAFTAR SANTRI, FILTER & SINKRONISASI PROGRES WA
     // =========================================================================
     function setFilter(jenis, btnEl) {
       filterAktif = jenis;
-      var chips = document.querySelectorAll(".chip");
+      var chips = document.querySelectorAll("#view-santri .chip");
       for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
       if (btnEl) btnEl.classList.add("active");
       renderDaftarSantri();
@@ -2559,8 +2912,7 @@
       grid.innerHTML = html;
       hydrateAvatars(grid);
     }
-
-    // =========================================================================
+// =========================================================================
     // MODAL SANTRI (4 TAB + NAVIGASI SANTRI BERIKUTNYA + EDIT/HAPUS + JALUR)
     // =========================================================================
     function pindahModalTab(namaTab) {
@@ -2626,7 +2978,6 @@
       document.getElementById("mPosisi").innerText = st.posisiTerakhirLabel || "-";
       document.getElementById("mTanggal").innerText = (!isKhatam && st.halamanMushaf) ? ("Mushaf Hal. " + st.halamanMushaf + "/604 • " + (st.tanggalTerakhir || "-")) : (st.tanggalTerakhir || "-");
 
-      // URUTAN AUDIT v4.0: Cek mode LIBUR / JEDA terlebih dahulu agar 100% sinkron dengan index.html
       var jedaStrip = document.getElementById("mRekapJedaStrip"), mKetStrip = document.getElementById("mRekKetStrip");
       mKetStrip.style.display = "none";
 
@@ -2665,10 +3016,8 @@
         }
       }
 
-      // Tombol template cepat khusus Udzur (muncul otomatis jika ada keterangan sakit/izin)
       document.getElementById("btnTplUdzur").style.display = (rk.sudahDirekap && rk.keterangan) ? "inline-block" : "none";
 
-      // Opsi sertakan pelanggaran di WA
       var boxPlgWa = document.getElementById("boxOpsiPlgWa");
       document.getElementById("chkSertakanPlgWa").checked = false;
       if (santriAktif.jumlahPelanggaran > 0) {
@@ -2920,6 +3269,7 @@
       editHafRowNumber = null; editPlgRowNumber = null;
       if (modalChartInstance) { modalChartInstance.destroy(); modalChartInstance = null; }
     }
+
     function simpanHafalanSatuan() {
       if (!santriAktif) return;
       var tgl = document.getElementById("inHafTanggal").value;
@@ -2969,7 +3319,6 @@
         });
       }
 
-      // Typo Guard mundur (hanya untuk tambah baru)
       if (!isEdit && santriAktif.lastEntry) {
         var pJuz = parseInt(santriAktif.lastEntry.juz, 10), pHal = parseInt(santriAktif.lastEntry.hal, 10);
         if (isMundurHafalan(pJuz, pHal, juzNum, halNum)) {
@@ -3167,8 +3516,7 @@
       if (statusTren === "kosong") return { bg: [255, 228, 230], text: [159, 18, 57] };
       return { bg: [226, 232, 240], text: [51, 65, 85] };
     }
-
-    // =========================================================================
+// =========================================================================
     // GENERATOR PDF 1: RAPOR MINGGUAN (URUTAN LIBUR/JEDA SUDAH DIPERBAIKI)
     // =========================================================================
     function unduhPdfSantriAktif() {
@@ -3328,6 +3676,7 @@
       doc.save(fileName);
       Swal.fire({ icon: 'success', title: 'Rapor Mingguan Diunduh!', text: 'File "' + fileName + '" siap dilampirkan di WA.', timer: 1700, showConfirmButton: false });
     }
+
     // =========================================================================
     // GENERATOR PDF 2: RAPOR AKHIR SEMESTER / KELULUSAN KAMAR (1 LEMBAR A4)
     // =========================================================================
@@ -3363,14 +3712,12 @@
       doc.setFont("helvetica", "normal"); doc.text("Tgl Laporan", 112, 58); doc.setFont("helvetica", "bold"); tulisTeksPasLebar(doc, ": " + tglCetakPdf, 135, 58, 57, 8.4, 6.8);
 
       // 3. Empat Kartu Rekap Akumulasi (2x2 Grid, Y: 69..121mm)
-      // Kiri Atas: Total Hafalan Riil
       doc.setFillColor(240, 253, 250); doc.setDrawColor(13, 148, 136); doc.setLineWidth(0.45); doc.roundedRect(14, 69, 89, 25, 2.5, 2.5, 'FD');
       doc.setTextColor(15, 118, 110); doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.text("CAPAIAN HAFALAN RIIL AKHIR", 18, 74.5);
       doc.setTextColor(6, 95, 70); tulisTeksPasLebar(doc, st.totalLabel, 18, 82, 81, 13, 9.2);
       doc.setTextColor(71, 85, 105); doc.setFont("helvetica", "normal"); doc.setFontSize(7.6);
       doc.text(persen + "% menuju 30 Juz (" + totalHal + " / " + TOTAL_HALAMAN_QURAN + " halaman)", 18, 88.5);
 
-      // Kanan Atas: Pertumbuhan Selama Pendataan
       doc.setFillColor(238, 242, 255); doc.setDrawColor(99, 102, 241); doc.roundedRect(107, 69, 89, 25, 2.5, 2.5, 'FD');
       doc.setTextColor(55, 48, 163); doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.text("PERTUMBUHAN HAFALAN TERCATAT", 111, 74.5);
       var growthTxt = st.isKhatam ? "Khatam 30 Juz Penuh" : ("+" + (st.totalPertumbuhanHalaman || 0) + " Halaman");
@@ -3381,7 +3728,6 @@
         : "Rata-rata pertumbuhan: " + (st.rataRataPribadi || 0) + " hal/pekan";
       tulisTeksPasLebar(doc, rentangTxt, 111, 88.5, 81, 7.3, 5.8);
 
-      // Kiri Bawah: Konsistensi Keaktifan Setoran
       doc.setFillColor(255, 251, 235); doc.setDrawColor(217, 119, 6); doc.roundedRect(14, 97, 89, 25, 2.5, 2.5, 'FD');
       doc.setTextColor(146, 64, 14); doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.text("KONSISTENSI KEAKTIFAN SETORAN", 18, 102.5);
       var keaktifanSem = (rk.persenMemenuhiTarget !== null && rk.persenMemenuhiTarget !== undefined) ? (rk.persenMemenuhiTarget + "% Memenuhi Target") : "Belum Ada Penilaian";
@@ -3389,7 +3735,6 @@
       doc.setTextColor(71, 85, 105); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
       doc.text("Rata-rata: " + (rk.rataRataKeaktifan || 0) + "x/pkn  |  " + (rk.jumlahMemenuhiTarget || 0) + " dari " + (rk.jumlahDinilaiTarget || 0) + " pekan dinilai", 18, 116.5);
 
-      // Kanan Bawah: Rekap Kedisiplinan
       var nihilPlg = pb.total === 0;
       if (nihilPlg) { doc.setFillColor(240, 253, 244); doc.setDrawColor(34, 197, 94); }
       else { doc.setFillColor(255, 241, 242); doc.setDrawColor(244, 63, 94); }
@@ -3401,7 +3746,7 @@
       doc.setTextColor(71, 85, 105); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
       doc.text("Kamar: " + pb.kamar + "  |  Komplek: " + pb.komplek + "  |  Pondok: " + pb.pondok, 111, 116.5);
 
-      // 4. Grafik Perjalanan Hafalan (Y: 127..175mm)
+      // 4. Grafik Perjalanan Hafalan
       doc.setTextColor(30, 58, 138); doc.setFont("helvetica", "bold"); doc.setFontSize(8.2);
       doc.text("GRAFIK PERJALANAN HAFALAN RIIL AL-QUR'AN", 14, 128);
       doc.setDrawColor(203, 213, 225); doc.setFillColor(255, 255, 255); doc.setLineWidth(0.4);
@@ -3413,7 +3758,7 @@
         doc.text(st.isKhatam ? "MasyaAllah, ananda telah menyelesaikan hafalan 30 Juz Al-Qur'an." : "Belum cukup titik pendataan untuk menampilkan grafik.", 105, 154, { align: "center" });
       }
 
-      // 5. Catatan Pembina & Apresiasi Akhir (Y: 181..232mm)
+      // 5. Catatan Pembina & Apresiasi Akhir
       var pesanAkhir = evalTeks || (st.isKhatam
         ? "Alhamdulillah, selama berada di Kamar Maqomin Amin 09 ananda telah menuntaskan hafalan 30 Juz Al-Qur'an dengan sangat baik. Semoga ilmu dan hafalan yang diperoleh menjadi cahaya keberkahan bagi ananda serta keluarga di masa depan."
         : "Terima kasih atas kerja sama dan dukungan doa Bapak/Ibu selama ananda menempuh pendidikan di Kamar Maqomin Amin 09. Semoga ananda senantiasa istiqamah dalam menjaga dan meneruskan hafalan Al-Qur'an hingga khatam 30 Juz.");
@@ -3426,7 +3771,7 @@
       var linesSem = doc.splitTextToSize(pesanAkhir, 170).slice(0, 7);
       doc.text(linesSem, 20, 195);
 
-      // 6. Blok Tanda Tangan Resmi (Y: 238..276mm)
+      // 6. Blok Tanda Tangan Resmi
       doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(8.6);
       doc.text("Tebuireng, " + tglCetakPdf, 155, 240, { align: "center" });
       doc.text("Pembina Kamar Maqomin Amin 09,", 155, 245.5, { align: "center" });
@@ -3533,7 +3878,708 @@
     }
 
     // =========================================================================
-    // MESIN EFEK GELEMBUNG & SUARA INTERAKTIF (DASBOR PEMBINA v4.1 - TERISOLASI)
+    // MODUL v5.0: KEUANGAN TERPADU & ABSENSI SETORAN 6 KELOMPOK (KHUSUS PEMBINA)
+    // =========================================================================
+    var dataKeuanganPembina = null;
+    var dataAbsensiPembina = null;
+    var subTabKeuAktif = "kas";
+    var filterTghAktif = "BELUM";
+    var absTanggalAktif = "";
+    var absPilihanSementara = {};
+
+    function formatRupiah(n) {
+      var num = Math.round(Number(n) || 0);
+      var neg = num < 0 ? "-" : "";
+      var absStr = String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return neg + "Rp" + absStr;
+    }
+
+    function sinkronOpsiKategoriKas() {
+      var jenis = document.getElementById("inKasJenis").value;
+      var sel = document.getElementById("inKasKategori");
+      var opsi = jenis === "MASUK"
+        ? ["Pemasukan Lain", "Denda & Laundry", "Pengembalian Talangan", "Bisyarah / Hadiah"]
+        : ["Operasional Kamar", "Laundry Sosial", "Talangan / Piutang", "Kebersihan & Dekorasi", "Konsumsi & Kegiatan"];
+      sel.innerHTML = opsi.map(function(k) { return '<option value="' + escapeHTML(k) + '">' + escapeHTML(k) + '</option>'; }).join("");
+    }
+
+    function pindahSubTabKeuangan(tab) {
+      subTabKeuAktif = tab;
+      var btns = document.querySelectorAll(".keu-stab-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-ktab") === tab);
+      var panes = document.querySelectorAll(".keu-stab-pane");
+      for (var j = 0; j < panes.length; j++) panes[j].classList.remove("active");
+      var target = document.getElementById("kpane-" + tab);
+      if (target) target.classList.add("active");
+    }
+
+    function muatDataKeuanganPembina(paksaReload) {
+      if (roleAktif !== "PEMBINA") return;
+      if (dataKeuanganPembina && !paksaReload) {
+        renderSemuaKeuanganPembina();
+        return;
+      }
+      Swal.fire({ title: 'Memuat Data Keuangan...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+      apiPost({ action: "getDataKeuanganPembina", pin: pinAktif }).then(function(res) {
+        Swal.close();
+        if (!res || !res.ok) {
+          Swal.fire({ icon: 'error', title: 'Gagal Memuat Keuangan', text: (res && res.error) ? res.error : 'Terjadi kesalahan.', confirmButtonColor: '#0284c7' });
+          return;
+        }
+        dataKeuanganPembina = res;
+        renderSemuaKeuanganPembina();
+      }).catch(function() {
+        Swal.close();
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Pastikan Kode.gs v5.0 dan KeuanganAbsensi.gs sudah di-deploy.', confirmButtonColor: '#0284c7' });
+      });
+    }
+
+    function jalankanMigrasiV5DariDasbor() {
+      if (roleAktif !== "PEMBINA") return;
+      Swal.fire({
+        icon: 'question', title: 'Jalankan Migrasi Keuangan v5.0?',
+        text: 'Seluruh data iuran & kas Juli–November (Saldo Rp1.379.300) beserta 13 tagihan Alpha November (Rp115.000) akan dimasukkan otomatis.',
+        showCancelButton: true, confirmButtonColor: '#d97706', confirmButtonText: 'Ya, Migrasi Sekarang', cancelButtonText: 'Batal'
+      }).then(function(r) {
+        if (!r.isConfirmed) return;
+        Swal.fire({ title: 'Menjalankan Migrasi v5.0...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+        apiPost({ action: "jalankanMigrasiV5", pin: pinAktif }).then(function(res) {
+          if (!res || !res.ok) {
+            Swal.fire({ icon: 'error', title: 'Migrasi Gagal', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' });
+            return;
+          }
+          dataKeuanganPembina = null;
+          dataAbsensiPembina = null;
+          Swal.fire({ icon: 'success', title: 'Migrasi Berhasil!', text: res.message, confirmButtonColor: '#065f46' }).then(function() {
+            muatDataKeuanganPembina(true);
+          });
+        }).catch(function() {
+          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menjalankan migrasi.' });
+        });
+      });
+    }
+
+    function renderSemuaKeuanganPembina() {
+      var d = dataKeuanganPembina;
+      if (!d) return;
+      var rk = d.ringkasan || {};
+
+      document.getElementById("keuMigrasiBanner").style.display = rk.perluMigrasi ? "flex" : "none";
+      document.getElementById("keuKpiSaldo").innerText = formatRupiah(rk.saldoSaatIni || 0);
+      document.getElementById("keuKpiMasuk").innerText = formatRupiah(rk.totalMasuk || 0);
+      document.getElementById("keuKpiKeluar").innerText = formatRupiah(rk.totalKeluar || 0);
+      document.getElementById("keuKpiTunggakan").innerText = formatRupiah(rk.totalTunggakanAktif || 0);
+      document.getElementById("keuKpiTunggakanSub").innerText = (rk.jumlahTagihanAktif || 0) + " tagihan belum lunas";
+
+      var bIds = ["keuTghBadge", "deskKeuBadge", "mobKeuBadge"];
+      for (var bi = 0; bi < bIds.length; bi++) {
+        var bEl = document.getElementById(bIds[bi]);
+        if (!bEl) continue;
+        if (rk.jumlahTagihanAktif > 0) { bEl.innerText = rk.jumlahTagihanAktif; bEl.style.display = "inline-block"; }
+        else { bEl.style.display = "none"; }
+      }
+
+      // Inisialisasi input form & dropdown sekali saja atau pertahankan pilihan aktif
+      if (!document.getElementById("inKasTanggal").value) document.getElementById("inKasTanggal").value = d.hariIniYmd || todayYmd();
+      if (!document.getElementById("inTghTanggal").value) document.getElementById("inTghTanggal").value = d.hariIniYmd || todayYmd();
+      if (document.getElementById("inKasKategori").options.length === 0) sinkronOpsiKategoriKas();
+
+      var selFltBln = document.getElementById("fltKasBulan");
+      var prevFltBln = selFltBln.value;
+      var blnList = d.daftarBulan || [];
+      selFltBln.innerHTML = '<option value="SEMUA">Semua Bulan (Juli – Juni)</option>' +
+        blnList.map(function(b) { return '<option value="' + escapeHTML(b) + '">' + escapeHTML(b) + '</option>'; }).join("");
+      selFltBln.value = prevFltBln || d.bulanIni || "SEMUA";
+
+      var selPerIur = document.getElementById("selPeriodeIuran");
+      var prevPerIur = selPerIur.value;
+      var perList = d.urutanPeriode || [];
+      selPerIur.innerHTML = perList.map(function(p) { return '<option value="' + escapeHTML(p) + '">' + escapeHTML(p) + '</option>'; }).join("");
+      selPerIur.value = (prevPerIur && perList.indexOf(prevPerIur) !== -1) ? prevPerIur : (d.bulanIni || "November");
+
+      var selTghSantri = document.getElementById("inTghSantri");
+      var prevSantri = selTghSantri.value;
+      var santriOnly = (d.pesertaIuran || []).filter(function(p) { return !p.isPembina; });
+      selTghSantri.innerHTML = '<option value="">-- Pilih Santri --</option>' +
+        santriOnly.map(function(s) { return '<option value="' + escapeHTML(s.nis) + '">' + escapeHTML(s.nama) + ' (' + escapeHTML(s.nis) + ')</option>'; }).join("");
+      if (prevSantri) selTghSantri.value = prevSantri;
+
+      renderRekapBulananPembina();
+      renderDaftarKasPembina();
+      renderDaftarIuranPembina();
+      renderDaftarTagihanPembina();
+    }
+
+    function renderRekapBulananPembina() {
+      var wrap = document.getElementById("keuRekapBulanWrap");
+      var rows = (dataKeuanganPembina && dataKeuanganPembina.rekapBulanan) || [];
+      if (rows.length === 0) {
+        wrap.innerHTML = '<div style="padding:1rem; text-align:center; color:#64748b; font-weight:700;">Belum ada data rekap bulanan.</div>';
+        return;
+      }
+      var html = '<table class="keu-tbl"><thead><tr><th>Bulan</th><th>Iuran</th><th>Lain/Denda</th><th>Total Masuk</th><th>Pengeluaran</th><th>Saldo Akhir</th></tr></thead><tbody>';
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        html += '<tr><td>' + escapeHTML(r.bulan) + '</td>' +
+          '<td>' + formatRupiah(r.masukIuran) + '</td>' +
+          '<td>' + formatRupiah(r.masukDendaLain) + '</td>' +
+          '<td style="color:#059669; font-weight:800;">' + formatRupiah(r.totalMasuk) + '</td>' +
+          '<td style="color:#be123c; font-weight:800;">' + formatRupiah(r.totalKeluar) + '</td>' +
+          '<td style="color:#0f172a; font-weight:800;">' + formatRupiah(r.saldoAkhirBulan) + '</td></tr>';
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+    }
+
+    function renderDaftarKasPembina() {
+      var box = document.getElementById("keuKasListBox");
+      var list = (dataKeuanganPembina && dataKeuanganPembina.daftarKas) || [];
+      var bln = document.getElementById("fltKasBulan").value || "SEMUA";
+      var jenis = document.getElementById("fltKasJenis").value || "SEMUA";
+      var q = String(document.getElementById("fltKasCari").value || "").toLowerCase().trim();
+
+      var filtered = list.filter(function(k) {
+        if (bln !== "SEMUA" && k.bulan !== bln) return false;
+        if (jenis !== "SEMUA" && k.jenis !== jenis) return false;
+        if (q && (String(k.keterangan).toLowerCase().indexOf(q) === -1 && String(k.kategori).toLowerCase().indexOf(q) === -1)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="padding:1.2rem; text-align:center; color:#64748b; font-weight:700; font-size:0.84rem;">Tidak ada transaksi kas yang cocok dengan filter.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.slice(0, 120).map(function(k) {
+        var isOut = k.jenis === "KELUAR";
+        var isAuto = String(k.ref || "").indexOf("IUR_") === 0 || String(k.ref || "").indexOf("TGH_") === 0 || k.ref === "MIG_SALDO_KLS8";
+        var btnHapus = !isAuto
+          ? '<button type="button" class="btn-row-act del" style="margin-top:4px;" onclick="hapusKasManual(\'' + escapeHTML(k.id) + '\')"><i class="fa-solid fa-trash"></i></button>'
+          : '<span style="display:block; font-size:0.66rem; color:#64748b; font-weight:700; margin-top:2px;">Otomatis</span>';
+        return '<div class="keu-tx-item' + (isOut ? ' is-out' : '') + '">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div style="font-size:0.86rem; font-weight:800; color:#0f172a;">' + escapeHTML(k.keterangan) + '</div>' +
+            '<div class="keu-tx-meta">' + escapeHTML(k.tgl) + ' &bull; ' + escapeHTML(k.bulan) + ' &bull; ' + escapeHTML(k.kategori) + '</div>' +
+          '</div>' +
+          '<div style="text-align:right; flex-shrink:0;">' +
+            '<div class="keu-tx-nom ' + (isOut ? 'out' : 'in') + '">' + (isOut ? '−' : '+') + formatRupiah(k.nominal) + '</div>' +
+            btnHapus +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function simpanTransaksiKasManual() {
+      var tgl = document.getElementById("inKasTanggal").value || todayYmd();
+      var jenis = document.getElementById("inKasJenis").value;
+      var kat = document.getElementById("inKasKategori").value;
+      var nom = parseInt(document.getElementById("inKasNominal").value, 10) || 0;
+      var ket = document.getElementById("inKasKeterangan").value.trim();
+
+      if (nom <= 0) { Swal.fire({ icon: 'warning', title: 'Nominal Kosong', text: 'Masukkan nominal Rupiah yang valid.', confirmButtonColor: '#0284c7' }); return; }
+      if (!ket) { Swal.fire({ icon: 'warning', title: 'Keterangan Kosong', text: 'Isi keterangan transaksi terlebih dahulu.', confirmButtonColor: '#0284c7' }); return; }
+
+      var btn = document.getElementById("btnSimpanKas"); btn.disabled = true;
+      Swal.fire({ title: 'Menyimpan ke Kas Kamar...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+
+      apiPost({ action: "simpanKasManual", pin: pinAktif, tanggal: tgl, jenis: jenis, kategori: kat, nominal: nom, keterangan: ket }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+        document.getElementById("inKasNominal").value = "";
+        document.getElementById("inKasKeterangan").value = "";
+        document.getElementById("fltKasBulan").value = "SEMUA";
+        Swal.fire({ icon: 'success', title: 'Transaksi Tercatat!', text: res.message, timer: 1500, showConfirmButton: false });
+        muatDataKeuanganPembina(true);
+      }).catch(function() {
+        btn.disabled = false;
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menyimpan transaksi kas.' });
+      });
+    }
+
+    function hapusKasManual(idKas) {
+      Swal.fire({
+        icon: 'warning', title: 'Hapus Transaksi Kas?',
+        text: 'Saldo kas kamar akan otomatis dihitung ulang setelah baris ini dihapus.',
+        showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Ya, Hapus', cancelButtonText: 'Batal'
+      }).then(function(r) {
+        if (!r.isConfirmed) return;
+        Swal.fire({ title: 'Menghapus Transaksi...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+        apiPost({ action: "hapusKasById", pin: pinAktif, id: idKas }).then(function(res) {
+          if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Hapus', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+          Swal.fire({ icon: 'success', title: 'Dihapus!', timer: 1300, showConfirmButton: false });
+          muatDataKeuanganPembina(true);
+        }).catch(function() {
+          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menghapus transaksi.' });
+        });
+      });
+    }
+function renderDaftarIuranPembina() {
+      var box = document.getElementById("keuIuranListBox");
+      var peserta = (dataKeuanganPembina && dataKeuanganPembina.pesertaIuran) || [];
+      var periode = document.getElementById("selPeriodeIuran").value || "November";
+      var fltSt = document.getElementById("fltIuranStatus").value || "SEMUA";
+      var q = String(document.getElementById("fltIuranCari").value || "").toLowerCase().trim();
+
+      var totalPeserta = 0, sudahLunas = 0, totalUang = 0;
+      peserta.forEach(function(p) {
+        if (p.isPembina && periode === "Semester 1") return;
+        totalPeserta++;
+        var rec = p.bayar && p.bayar[periode];
+        if (rec) { sudahLunas++; totalUang += (rec.nominal || 0); }
+      });
+
+      document.getElementById("iuranProgressStrip").innerHTML =
+        '<span><i class="fa-solid fa-circle-check"></i> <b>' + escapeHTML(periode) + ':</b> ' + sudahLunas + ' / ' + totalPeserta + ' Sudah Lunas</span>' +
+        '<span>Terkumpul: <b>' + formatRupiah(totalUang) + '</b></span>';
+
+      var filtered = peserta.filter(function(p) {
+        if (q && p.nama.toLowerCase().indexOf(q) === -1 && p.nis.toLowerCase().indexOf(q) === -1) return false;
+        var isSaldoKls8 = p.isPembina && periode === "Semester 1";
+        var lunas = isSaldoKls8 || !!(p.bayar && p.bayar[periode]);
+        if (fltSt === "LUNAS" && !lunas) return false;
+        if (fltSt === "BELUM" && lunas) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="padding:1.2rem; text-align:center; color:#64748b; font-weight:700; font-size:0.84rem;">Tidak ada peserta yang sesuai dengan filter.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(function(p) {
+        var isSaldoKls8 = p.isPembina && periode === "Semester 1";
+        var rec = p.bayar && p.bayar[periode];
+        var cls = "iur-row" + (rec ? " is-lunas" : "") + (p.isPembina ? " is-pembina" : "");
+
+        if (isSaldoKls8) {
+          return '<div class="' + cls + '">' +
+            '<div><div style="font-size:0.88rem; font-weight:800;">' + escapeHTML(p.nama) + '</div><div class="keu-tx-meta">Sisa Uang Kas Kelas VIII (tercatat sebagai Saldo Awal di Buku Kas)</div></div>' +
+            '<span class="tgh-pill lunas-ok">Rp981.000</span>' +
+          '</div>';
+        }
+
+        var infoSub = rec
+          ? ('Lunas ' + formatRupiah(rec.nominal) + ' &bull; Tgl ' + escapeHTML(rec.tgl) + (rec.catatan ? (' &bull; ' + escapeHTML(rec.catatan)) : ''))
+          : ('Belum membayar iuran ' + escapeHTML(periode) + ' (' + formatRupiah(periode.indexOf("Semester") === 0 ? 30000 : 20000) + ')');
+
+        var btnHtml = rec
+          ? '<button type="button" class="btn-iur-toggle batal" onclick="konfirmasiToggleIuran(\'' + escapeHTML(p.nis) + '\', \'' + escapeHTML(periode) + '\', false)"><i class="fa-solid fa-check"></i> Lunas (Batal)</button>'
+          : '<button type="button" class="btn-iur-toggle bayar" onclick="konfirmasiToggleIuran(\'' + escapeHTML(p.nis) + '\', \'' + escapeHTML(periode) + '\', true)"><i class="fa-solid fa-money-bill-wave"></i> Tandai Lunas</button>';
+
+        return '<div class="' + cls + '">' +
+          '<div style="min-width:0; flex:1;"><div style="font-size:0.88rem; font-weight:800; color:#0f172a;">' + escapeHTML(p.nama) + '</div><div class="keu-tx-meta">' + infoSub + '</div></div>' +
+          btnHtml +
+        '</div>';
+      }).join("");
+    }
+
+    function konfirmasiToggleIuran(nis, periode, setLunas) {
+      var peserta = (dataKeuanganPembina && dataKeuanganPembina.pesertaIuran) || [];
+      var p = peserta.find(function(x) { return x.nis === nis; });
+      var nama = p ? p.nama : nis;
+      var defNom = periode.indexOf("Semester") === 0 ? 30000 : 20000;
+
+      if (!setLunas) {
+        Swal.fire({
+          icon: 'warning', title: 'Batalkan Status Lunas?',
+          text: 'Iuran ' + periode + ' milik ' + nama + ' akan dibatalkan dan baris pemasukannya di Kas Kamar otomatis dihapus.',
+          showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Ya, Batalkan', cancelButtonText: 'Tidak'
+        }).then(function(r) {
+          if (!r.isConfirmed) return;
+          kirimToggleIuran(nis, periode, false, defNom, todayYmd(), "");
+        });
+        return;
+      }
+
+      Swal.fire({
+        title: 'Konfirmasi Pelunasan Iuran',
+        html: '<div style="text-align:left; font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">' +
+          '<div><b>' + escapeHTML(nama) + '</b> &bull; Periode <b>' + escapeHTML(periode) + '</b></div>' +
+          '<label style="font-weight:800; font-size:0.75rem; color:#065f46;">Nominal Dibayar (Rp)</label>' +
+          '<input id="swIurNom" type="number" min="1000" step="1000" value="' + defNom + '" style="width:100%; padding:8px; border:2px solid #cbd5e1; border-radius:10px; font-weight:800;">' +
+          '<label style="font-weight:800; font-size:0.75rem; color:#065f46;">Tanggal Bayar</label>' +
+          '<input id="swIurTgl" type="date" value="' + todayYmd() + '" style="width:100%; padding:8px; border:2px solid #cbd5e1; border-radius:10px; font-weight:700;">' +
+          '<label style="font-weight:800; font-size:0.75rem; color:#065f46;">Catatan (Opsional)</label>' +
+          '<input id="swIurCat" type="text" placeholder="Contoh: Bayar tunai / transfer wali" style="width:100%; padding:8px; border:2px solid #cbd5e1; border-radius:10px;">' +
+        '</div>',
+        showCancelButton: true, confirmButtonColor: '#065f46', confirmButtonText: 'Simpan Lunas', cancelButtonText: 'Batal',
+        preConfirm: function() {
+          var nomEl = document.getElementById("swIurNom");
+          var tglEl = document.getElementById("swIurTgl");
+          var catEl = document.getElementById("swIurCat");
+          var nom = parseInt(nomEl ? nomEl.value : "", 10);
+          if (isNaN(nom) || nom <= 0) {
+            Swal.showValidationMessage('Nominal iuran harus lebih besar dari Rp0.');
+            return false;
+          }
+          return {
+            nominal: nom,
+            tanggal: (tglEl && tglEl.value) ? tglEl.value : todayYmd(),
+            catatan: catEl ? catEl.value.trim() : ""
+          };
+        }
+      }).then(function(r) {
+        if (!r.isConfirmed || !r.value) return;
+        kirimToggleIuran(nis, periode, true, r.value.nominal, r.value.tanggal, r.value.catatan);
+      });
+    }
+
+    function kirimToggleIuran(nis, periode, lunas, nominal, tanggal, catatan) {
+      Swal.fire({ title: 'Menyimpan Status Iuran...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+      apiPost({ action: "toggleIuranSantri", pin: pinAktif, nis: nis, periode: periode, lunas: lunas, nominal: nominal, tanggal: tanggal, catatan: catatan }).then(function(res) {
+        if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Memperbarui', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+        Swal.fire({ icon: 'success', title: lunas ? 'Iuran Lunas!' : 'Dibatalkan', text: res.message, timer: 1400, showConfirmButton: false });
+        muatDataKeuanganPembina(true);
+      }).catch(function() {
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menghubungi server.' });
+      });
+    }
+
+    function onUbahKategoriTagihan() {
+      var kat = document.getElementById("inTghKategori").value;
+      var nomInp = document.getElementById("inTghNominal");
+      var lipatChk = document.getElementById("inTghLipat7");
+      var ketInp = document.getElementById("inTghKeterangan");
+      if (kat === "Denda Laundry") {
+        nomInp.value = "2000"; lipatChk.checked = true;
+        ketInp.placeholder = "Contoh: Baju kotor berserakan (masuk laundry sosial)";
+      } else if (kat === "Alpha Setoran") {
+        nomInp.value = "5000"; lipatChk.checked = false;
+        ketInp.placeholder = "Contoh: Alpha setoran kamar";
+      } else {
+        nomInp.value = ""; lipatChk.checked = false;
+        ketInp.placeholder = kat === "Talangan / Hutang" ? "Contoh: Talangan berobat / kitab" : "Tulis keterangan denda/tagihan...";
+      }
+    }
+
+    function setFilterTagihan(mode, btnEl) {
+      filterTghAktif = mode;
+      var chips = document.querySelectorAll('#kpane-tagihan .chip');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+      if (btnEl) btnEl.classList.add("active");
+      renderDaftarTagihanPembina();
+    }
+
+    function renderDaftarTagihanPembina() {
+      var box = document.getElementById("keuTagihanListBox");
+      var list = (dataKeuanganPembina && dataKeuanganPembina.daftarTagihan) || [];
+      var q = String(document.getElementById("fltTghCari").value || "").toLowerCase().trim();
+
+      var filtered = list.filter(function(t) {
+        if (filterTghAktif === "BELUM" && t.status === "LUNAS") return false;
+        if (filterTghAktif === "LUNAS" && t.status !== "LUNAS") return false;
+        if (q && t.nama.toLowerCase().indexOf(q) === -1 && String(t.keterangan).toLowerCase().indexOf(q) === -1 && String(t.kategori).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="padding:1.3rem; text-align:center; color:#059669; font-weight:800; font-size:0.86rem; background:#f0fdf4; border-radius:14px;">' +
+          (filterTghAktif === "BELUM" ? 'Alhamdulillah, tidak ada tagihan atau denda yang belum lunas.' : 'Belum ada data tagihan pada filter ini.') + '</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(function(t) {
+        var isLunas = t.status === "LUNAS";
+        var katLow = String(t.kategori || "").toLowerCase();
+        var katCls = katLow.indexOf("laundry") !== -1 ? "kat-laundry" : (katLow.indexOf("alpha") !== -1 ? "kat-alpha" : (katLow.indexOf("talangan") !== -1 ? "kat-talangan" : ""));
+
+        var pills = '<span class="tgh-pill ' + katCls + '">' + escapeHTML(t.kategori) + '</span>';
+        if (isLunas) {
+          pills += '<span class="tgh-pill lunas-ok"><i class="fa-solid fa-check"></i> Lunas • ' + escapeHTML(t.tglLunas || "-") + '</span>';
+        } else if (t.kelipatan7Hari) {
+          if (t.sudahBerlipat) {
+            pills += '<span class="tgh-pill lipat-warn"><i class="fa-solid fa-bolt"></i> Berlipat (' + t.hariLewat + ' hari • Naik lagi dlm ' + t.sisaHariKeLipat + ' hr)</span>';
+          } else {
+            pills += '<span class="tgh-pill">Laundry 2x/7hr • Naik dlm ' + t.sisaHariKeLipat + ' hr</span>';
+          }
+        }
+
+        var oldNomHtml = t.sudahBerlipat ? ('<span class="tgh-old-nom">Awal ' + formatRupiah(t.nominalDasar) + '</span>') : '';
+        var actionsHtml = isLunas
+          ? '<button type="button" class="btn-row-act" onclick="prosesBatalHapusTagihan(\'' + escapeHTML(t.id) + '\', \'BATAL_LUNAS\')"><i class="fa-solid fa-rotate-left"></i> Batal Lunas</button>' +
+            '<button type="button" class="btn-row-act del" onclick="prosesBatalHapusTagihan(\'' + escapeHTML(t.id) + '\', \'HAPUS\')"><i class="fa-solid fa-trash"></i> Hapus</button>'
+          : '<button type="button" class="btn-lunasi" onclick="konfirmasiLunasiTagihan(\'' + escapeHTML(t.id) + '\')"><i class="fa-solid fa-check-circle"></i> Lunasi ' + formatRupiah(t.nominalSaatIni) + '</button>' +
+            '<button type="button" class="btn-row-act del" onclick="prosesBatalHapusTagihan(\'' + escapeHTML(t.id) + '\', \'HAPUS\')"><i class="fa-solid fa-trash"></i> Hapus</button>';
+
+        return '<div class="tgh-card' + (isLunas ? ' is-lunas' : '') + '">' +
+          '<div class="tgh-top">' +
+            '<div style="min-width:0; flex:1;">' +
+              '<div style="font-size:0.9rem; font-weight:800; color:#0f172a;">' + escapeHTML(t.nama) + '</div>' +
+              '<div class="keu-tx-meta">' + escapeHTML(t.tgl) + ' &bull; ' + escapeHTML(t.keterangan) + '</div>' +
+            '</div>' +
+            '<div class="tgh-nom-box">' + oldNomHtml + '<div class="tgh-nom">' + formatRupiah(t.nominalSaatIni) + '</div></div>' +
+          '</div>' +
+          '<div class="tgh-badges">' + pills + '</div>' +
+          '<div class="tgh-actions">' + actionsHtml + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function simpanTagihanDendaBaru() {
+      var tgl = document.getElementById("inTghTanggal").value || todayYmd();
+      var nis = document.getElementById("inTghSantri").value;
+      var kat = document.getElementById("inTghKategori").value;
+      var nom = parseInt(document.getElementById("inTghNominal").value, 10) || 0;
+      var ket = document.getElementById("inTghKeterangan").value.trim();
+      var lipat7 = document.getElementById("inTghLipat7").checked;
+
+      if (!nis) { Swal.fire({ icon: 'warning', title: 'Santri Belum Dipilih', text: 'Pilih nama santri terlebih dahulu.', confirmButtonColor: '#d97706' }); return; }
+      if (nom <= 0) { Swal.fire({ icon: 'warning', title: 'Nominal Kosong', text: 'Masukkan nominal tagihan/denda yang valid.', confirmButtonColor: '#d97706' }); return; }
+
+      var btn = document.getElementById("btnTambahTagihan"); btn.disabled = true;
+      Swal.fire({ title: 'Menambahkan Tagihan...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+
+      apiPost({ action: "tambahTagihanDenda", pin: pinAktif, tanggal: tgl, nis: nis, kategori: kat, nominal: nom, keterangan: ket, kelipatan7Hari: lipat7 }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Menambah', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+        document.getElementById("inTghKeterangan").value = "";
+        Swal.fire({ icon: 'success', title: 'Tagihan Ditambahkan!', text: res.message, timer: 1500, showConfirmButton: false });
+        muatDataKeuanganPembina(true);
+      }).catch(function() {
+        btn.disabled = false;
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menambahkan tagihan.' });
+      });
+    }
+
+    function konfirmasiLunasiTagihan(idTgh) {
+      var list = (dataKeuanganPembina && dataKeuanganPembina.daftarTagihan) || [];
+      var t = list.find(function(x) { return x.id === idTgh; });
+      if (!t) return;
+
+      Swal.fire({
+        title: 'Lunasi Tagihan / Denda?',
+        html: '<div style="text-align:left; font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">' +
+          '<div><b>' + escapeHTML(t.nama) + '</b><br>' + escapeHTML(t.kategori) + ' — ' + escapeHTML(t.keterangan) + '</div>' +
+          '<label style="font-weight:800; font-size:0.75rem; color:#065f46;">Nominal Pelunasan (Rp) — otomatis masuk Kas Kamar</label>' +
+          '<input id="swLunasNom" type="number" min="500" step="500" value="' + t.nominalSaatIni + '" style="width:100%; padding:8px; border:2px solid #cbd5e1; border-radius:10px; font-weight:800;">' +
+          '<label style="font-weight:800; font-size:0.75rem; color:#065f46;">Tanggal Lunas</label>' +
+          '<input id="swLunasTgl" type="date" value="' + todayYmd() + '" style="width:100%; padding:8px; border:2px solid #cbd5e1; border-radius:10px; font-weight:700;">' +
+        '</div>',
+        showCancelButton: true, confirmButtonColor: '#059669', confirmButtonText: 'Ya, Tandai Lunas', cancelButtonText: 'Batal',
+        preConfirm: function() {
+          var nomEl = document.getElementById("swLunasNom");
+          var tglEl = document.getElementById("swLunasTgl");
+          var nom = parseInt(nomEl ? nomEl.value : "", 10);
+          if (isNaN(nom) || nom <= 0) {
+            Swal.showValidationMessage('Nominal pelunasan harus lebih besar dari Rp0.');
+            return false;
+          }
+          return {
+            nominalLunas: nom,
+            tanggalLunas: (tglEl && tglEl.value) ? tglEl.value : todayYmd()
+          };
+        }
+      }).then(function(r) {
+        if (!r.isConfirmed || !r.value) return;
+        var nomLunas = r.value.nominalLunas;
+        var tglLunas = r.value.tanggalLunas;
+        Swal.fire({ title: 'Mencatat Pelunasan...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+        apiPost({ action: "lunasiTagihanDenda", pin: pinAktif, id: idTgh, nominalLunas: nomLunas, tanggalLunas: tglLunas }).then(function(res) {
+          if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Melunasi', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+          Swal.fire({ icon: 'success', title: 'Lunas & Masuk Kas!', text: res.message, timer: 1600, showConfirmButton: false });
+          muatDataKeuanganPembina(true);
+        }).catch(function() {
+          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal melunasi tagihan.' });
+        });
+      });
+    }
+
+    function prosesBatalHapusTagihan(idTgh, mode) {
+      var isBatal = mode === "BATAL_LUNAS";
+      Swal.fire({
+        icon: 'warning',
+        title: isBatal ? 'Batalkan Status Lunas?' : 'Hapus Tagihan Permanen?',
+        text: isBatal ? 'Tagihan akan kembali Belum Lunas dan pemasukannya di Kas Kamar otomatis dihapus.' : 'Baris tagihan (serta kas pasangannya jika sudah lunas) akan dihapus permanen.',
+        showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: isBatal ? 'Ya, Batalkan Lunas' : 'Ya, Hapus', cancelButtonText: 'Tutup'
+      }).then(function(r) {
+        if (!r.isConfirmed) return;
+        Swal.fire({ title: 'Memproses...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+        apiPost({ action: "batalAtauHapusTagihan", pin: pinAktif, id: idTgh, mode: mode }).then(function(res) {
+          if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+          Swal.fire({ icon: 'success', title: 'Berhasil!', text: res.message, timer: 1400, showConfirmButton: false });
+          muatDataKeuanganPembina(true);
+        }).catch(function() {
+          Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menghubungi server.' });
+        });
+      });
+    }
+
+    // =========================================================================
+    // MODUL ABSENSI SETORAN 6 KELOMPOK (KHUSUS PIN PEMBINA)
+    // =========================================================================
+    function geserTanggalAbsensi(deltaHari) {
+      var base = absTanggalAktif || todayYmd();
+      var p = base.split("-").map(Number);
+      var d = new Date(p[0], p[1] - 1, p[2] + deltaHari);
+      var nextYmd = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      muatDataAbsensiSetoran(nextYmd, true);
+    }
+
+    function muatDataAbsensiSetoran(tanggalYmd, paksaReload) {
+      if (roleAktif !== "PEMBINA") return;
+      var target = tanggalYmd || absTanggalAktif || todayYmd();
+      if (dataAbsensiPembina && !paksaReload && absTanggalAktif === target) {
+        renderSemuaAbsensiSetoran();
+        return;
+      }
+      Swal.fire({ title: 'Memuat Jadwal 6 Kelompok...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+      apiPost({ action: "getDataAbsensiSetoran", pin: pinAktif, tanggal: target }).then(function(res) {
+        Swal.close();
+        if (!res || !res.ok) {
+          Swal.fire({ icon: 'error', title: 'Gagal Memuat Absensi', text: (res && res.error) ? res.error : 'Terjadi kesalahan.', confirmButtonColor: '#4338ca' });
+          return;
+        }
+        dataAbsensiPembina = res;
+        absTanggalAktif = res.tanggalYmd || target;
+        absPilihanSementara = {};
+        (res.daftarWajibHariIni || []).forEach(function(s) {
+          if (s.kehadiran) absPilihanSementara[s.nis] = s.kehadiran;
+        });
+        renderSemuaAbsensiSetoran();
+      }).catch(function() {
+        Swal.close();
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal memuat jadwal rotasi 6 kelompok.', confirmButtonColor: '#4338ca' });
+      });
+    }
+
+    function renderSemuaAbsensiSetoran() {
+      var d = dataAbsensiPembina;
+      if (!d) return;
+
+      document.getElementById("absTanggalInput").value = d.tanggalYmd || todayYmd();
+      document.getElementById("absStatusHariSelect").value = d.statusHari || "Aktif";
+
+      var hero = document.getElementById("absHeroBox");
+      var isOff = d.statusHari !== "Aktif" || !d.kelompokAktif;
+      hero.classList.toggle("is-off", isOff);
+
+      if (d.sebelumMulai) {
+        document.getElementById("absHeroTitle").innerText = d.tanggalIndo + " — Sebelum Rotasi 6 Kelompok";
+        document.getElementById("absHeroSub").innerText = "Rotasi 6 kelompok (4 santri/hari) dimulai pada 29 November 2026.";
+        document.getElementById("absHeroPill").innerText = "Arsip Lama";
+      } else if (d.statusHari !== "Aktif") {
+        document.getElementById("absHeroTitle").innerText = d.tanggalIndo + " — " + d.statusHari;
+        document.getElementById("absHeroSub").innerText = "Tidak ada giliran wajib setor hari ini. Giliran kelompok otomatis bergeser ke hari aktif berikutnya.";
+        document.getElementById("absHeroPill").innerText = d.statusHari;
+      } else {
+        document.getElementById("absHeroTitle").innerText = d.tanggalIndo + " — Kelompok " + d.kelompokAktif;
+        document.getElementById("absHeroSub").innerText = "Daftar 4 Santri Wajib Setor Kamar Hari Ini • Pilih status lalu klik Simpan";
+        document.getElementById("absHeroPill").innerText = "Kelompok " + d.kelompokAktif;
+      }
+
+      var listBox = document.getElementById("absWajibListBox");
+      var saveWrap = document.getElementById("absSaveWrap");
+      var wajib = d.daftarWajibHariIni || [];
+
+      if (wajib.length === 0) {
+        listBox.innerHTML = "";
+        saveWrap.style.display = "none";
+      } else {
+        saveWrap.style.display = "block";
+        listBox.innerHTML = wajib.map(function(s, idx) {
+          var cur = absPilihanSementara[s.nis] || "";
+          var opsi = ["Setor", "Sakit", "Izin", "Alpha"];
+          var btns = opsi.map(function(st) {
+            var lbl = st === "Alpha" ? "Alpha (+5rb)" : st;
+            return '<button type="button" class="abs-opt-btn' + (cur === st ? ' active' : '') + '" data-st="' + st + '" onclick="pilihKehadiranSantri(\'' + escapeHTML(s.nis) + '\', \'' + st + '\', this)">' + lbl + '</button>';
+          }).join("");
+          return '<div class="abs-santri-card">' +
+            '<div><div style="font-size:0.93rem; font-weight:800; color:#0f172a;">' + (idx + 1) + '. ' + escapeHTML(s.nama) + '</div>' +
+            '<div class="keu-tx-meta">NIS ' + escapeHTML(s.nis) + ' &bull; Pembimbing/Badal: <b>' + escapeHTML(s.badal) + '</b></div></div>' +
+            '<div class="abs-status-row" id="absOptRow-' + escapeHTML(s.nis) + '">' + btns + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Jadwal 7 hari ke depan
+      var weekBox = document.getElementById("absWeekStrip");
+      var jd = d.jadwalMendatang || [];
+      weekBox.innerHTML = jd.map(function(it) {
+        var off = it.statusHari !== "Aktif" || !it.kelompok;
+        var cur = it.ymd === d.tanggalYmd;
+        return '<button type="button" class="abs-day-chip' + (cur ? ' is-cur' : '') + (off ? ' is-off' : '') + '" onclick="muatDataAbsensiSetoran(\'' + escapeHTML(it.ymd) + '\', true)">' +
+          '<strong>' + escapeHTML(it.tanggalIndo) + '</strong>' +
+          '<span>' + (off ? escapeHTML(it.statusHari) : ('Kelompok ' + it.kelompok)) + '</span>' +
+        '</button>';
+      }).join("");
+
+      // Rekap bulanan 24 santri
+      document.getElementById("absRekapBulanTitle").innerHTML = '<i class="fa-solid fa-chart-simple" style="color:#4338ca;"></i> Rekap Keaktifan 6 Kelompok — Bulan ' + escapeHTML(d.bulanAktif || "-");
+      var rekap = d.rekapSantriBulan || [];
+      var rHtml = '<table class="keu-tbl"><thead><tr><th>Santri</th><th>Kel.</th><th>Setor</th><th>S/I</th><th>Alpha</th><th>%</th><th>Status</th><th>Denda Alpha</th></tr></thead><tbody>';
+      for (var i = 0; i < rekap.length; i++) {
+        var r = rekap[i];
+        var pctTxt = (r.persen !== null && r.persen !== undefined) ? (r.persen + "%") : "-";
+        var evHtml = r.evaluasi === "KURANG"
+          ? '<span style="color:#be123c; font-weight:800;">KURANG</span>'
+          : '<span style="color:#059669; font-weight:800;">AMAN</span>';
+        rHtml += '<tr><td>' + escapeHTML(r.nama) + '<div style="font-size:0.66rem; color:#64748b; font-weight:600;">' + escapeHTML(r.badal) + '</div></td>' +
+          '<td style="text-align:center;">Kel. ' + r.kelompok + '</td>' +
+          '<td style="text-align:center; color:#059669; font-weight:800;">' + r.setor + '</td>' +
+          '<td style="text-align:center; color:#b45309;">' + r.sakitIzin + '</td>' +
+          '<td style="text-align:center; color:#be123c; font-weight:800;">' + r.alpha + '</td>' +
+          '<td style="text-align:center;">' + pctTxt + '</td>' +
+          '<td style="text-align:center;">' + evHtml + '</td>' +
+          '<td style="color:' + (r.dendaAlphaBulan > 0 ? '#be123c' : '#64748b') + '; font-weight:800;">' + formatRupiah(r.dendaAlphaBulan) + '</td></tr>';
+      }
+      rHtml += '</tbody></table>';
+      document.getElementById("absRekapTableWrap").innerHTML = rHtml;
+    }
+
+    function pilihKehadiranSantri(nis, status, btnEl) {
+      absPilihanSementara[nis] = status;
+      var row = document.getElementById("absOptRow-" + nis);
+      if (row) {
+        var btns = row.querySelectorAll(".abs-opt-btn");
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      }
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function simpanStatusHariAbsensi() {
+      var tgl = document.getElementById("absTanggalInput").value || absTanggalAktif || todayYmd();
+      var st = document.getElementById("absStatusHariSelect").value || "Aktif";
+      var btn = document.getElementById("btnSimpanStatusHari"); btn.disabled = true;
+      Swal.fire({ title: 'Menyimpan Status Hari...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+      apiPost({ action: "simpanStatusHariSetoran", pin: pinAktif, tanggal: tgl, statusHari: st }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+        Swal.fire({ icon: 'success', title: 'Status Hari Diperbarui!', text: res.message, timer: 1600, showConfirmButton: false });
+        muatDataAbsensiSetoran(tgl, true);
+      }).catch(function() {
+        btn.disabled = false;
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menyimpan status hari.' });
+      });
+    }
+
+    function simpanAbsensiHarian() {
+      if (!dataAbsensiPembina || !Array.isArray(dataAbsensiPembina.daftarWajibHariIni)) return;
+      var items = [];
+      dataAbsensiPembina.daftarWajibHariIni.forEach(function(s) {
+        var st = absPilihanSementara[s.nis];
+        if (st) items.push({ nis: s.nis, kehadiran: st });
+      });
+      if (items.length === 0) {
+        Swal.fire({ icon: 'warning', title: 'Belum Ada Pilihan', text: 'Pilih status kehadiran minimal 1 santri terlebih dahulu.', confirmButtonColor: '#4338ca' });
+        return;
+      }
+      var btn = document.getElementById("btnSimpanAbsensi"); btn.disabled = true;
+      Swal.fire({ title: 'Menyimpan Absensi Setoran...', allowOutsideClick: false, showConfirmButton: false, didOpen: function() { Swal.showLoading(); } });
+      apiPost({ action: "simpanAbsensiSetoranHarian", pin: pinAktif, tanggal: absTanggalAktif || document.getElementById("absTanggalInput").value || todayYmd(), items: items }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) { Swal.fire({ icon: 'error', title: 'Gagal Menyimpan', text: (res && res.error) ? res.error : 'Terjadi kesalahan.' }); return; }
+        // Invalidate cache keuangan agar tagihan Alpha baru langsung muncul saat tab Keuangan dibuka
+        dataKeuanganPembina = null;
+        Swal.fire({ icon: 'success', title: 'Absensi Tersimpan!', text: res.message, confirmButtonColor: '#4338ca' });
+        muatDataAbsensiSetoran(absTanggalAktif, true);
+      }).catch(function() {
+        btn.disabled = false;
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: 'Gagal menyimpan absensi harian.' });
+      });
+    }
+
+    // =========================================================================
+    // MESIN EFEK GELEMBUNG & SUARA INTERAKTIF (DASBOR PEMBINA v5.0 - TERISOLASI)
     // =========================================================================
     (function() {
       var SOUND_KEY = "ma09_pembina_sound_v4";
@@ -3760,7 +4806,7 @@
 
       document.addEventListener("pointerover", function(e) {
         if (e.pointerType !== "mouse" || !hasInteracted || !soundEnabled) return;
-        var target = e.target && e.target.closest ? e.target.closest(".dnav-btn, .qtool-btn, .top-item, .perhatian-item, .btn-card-open") : null;
+        var target = e.target && e.target.closest ? e.target.closest(".dnav-btn, .qtool-btn, .top-item, .perhatian-item, .btn-card-open, .keu-stab-btn") : null;
         if (!target || target.disabled) return;
         if (e.relatedTarget && target.contains(e.relatedTarget)) return;
         var now = Date.now();
